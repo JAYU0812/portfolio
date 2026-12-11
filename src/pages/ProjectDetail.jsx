@@ -65,7 +65,7 @@ export default function ProjectDetail() {
       return {
         challenge: "Real estate field agents frequently operate in low-connectivity underground parking decks and remote construction sites where traditional cloud CRMs freeze, lose unsaved lead entries, and cause telecaller dispatch collisions. Furthermore, multi-tenant lead routing from Meta Lead Ads and Housing.com required sub-second delivery without database locking.",
         solution: "I architected an enterprise Offline-First operating system anchored by an embedded Isar NoSQL local store delivering 2ms–8ms read times. To eliminate data loss, an asynchronous outbox mutation queue guarantees atomic persistence with strict Server-Wins conflict resolution. On top of this, I engineered a debounced Natural Language AI Search Engine in the AppShell, allowing agents to type conversational queries that translate safely to PostgreSQL without exposing raw queries or tenant boundaries. I scaled the backend across 123 additive PostgreSQL migrations, incorporating dynamic app_config system settings, dynamic support configurations, and a two-stage soft-delete recycle bin recovery engine.",
-        impact: "Zero-latency UI response (0ms perceived wait), 100/100 automated security audit score (37/37 checks passed), Google Play Target SDK 36 readiness, dynamic zero-redeploy system configuration, and sub-second multi-channel lead ingestion with 24-hour cryptographic deduplication."
+        impact: "Low-latency local UI response (2–8ms), internal automated security audit (37/37 checks passed) (37/37 checks passed), Google Play Target SDK 36 readiness, dynamic zero-redeploy system configuration, and sub-second multi-channel lead ingestion with 24-hour cryptographic deduplication."
       };
     }
     if (project.id === "propkart-broker") {
@@ -86,7 +86,7 @@ export default function ProjectDetail() {
       return {
         challenge: "Traditional jewellery showrooms struggle with complex multi-factor GST taxation (metal purity karats, making wastage, hallmark charges, CGST/SGST), volatile commodities price changes, and physical inventory management without dedicated ERPs.",
         solution: "I engineered a multi-tier retail ecosystem: a high-contrast luxury commercial e-commerce storefront live on chandrakalajewellers.in modernized with Next.js 15 App Router alongside PHP endpoints, live MCX gold and silver bullion price feeds (mcx.php) with manual rate override controls (manual_rate.php), automated real-time IndexNow search engine push (indexnow.php), dedicated regional SEO portals for Gujarat and Sabarkantha, an Instagram-style interactive video Reels showcase (reels.php), and a specialized Flutter desktop application tailored for thermal barcode jewellery tag printing (22 staggered slots with central tail strips and HUID compliance).",
-        impact: "Automated end-to-end sales billing with zero calculation error, eliminated stock tracking discrepancies, established real-time commodity pricing, and drove regional search visibility across Gujarat."
+        impact: "Automated end-to-end sales billing with automated GST calculation, eliminated stock tracking discrepancies, established real-time commodity pricing, and drove regional search visibility across Gujarat."
       };
     }
     if (project.id === "gitsphere") {

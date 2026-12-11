@@ -13,7 +13,7 @@ export const projects = [
     status: "Production Live v2.1.3+13 (AI Search)",
     badge: "Live: propkart.nbpropertytech.com",
     version: "v2.1.3+13 (Flutter) / v1.1.6 Build 8 (API)",
-    tagline: "Apple-inspired operating system for real estate desks with 2ms Offline-First local latency, Natural Language AI Search Engine, SDK 36, 123 PostgreSQL migrations, and 100/100 security score.",
+    tagline: "Apple-inspired operating system for real estate desks with 2ms Offline-First local latency, Natural Language AI Search Engine, SDK 36, 123 PostgreSQL migrations, and internal security audit (37/37 checks passed).",
     description:
       "Architected as Lead Mobile & Full-Stack Architect at NB Property Tech / NB Developers. Evolved from the original NB Listings foundation into a comprehensive enterprise-scale real-estate operating system managing high-volume rental and re-sale portfolios across metropolitan hubs. Features a Natural Language AI Search Engine integrated directly into the AppShell and PostgreSQL backend (spanning 123 additive migrations, persistent builder indexes, dynamic app_config system settings, and safe query telemetry), embedded Isar NoSQL local database (2–8ms read latency), bi-directional realtime synchronization with PostgreSQL, Target SDK 36 (Android 15), Google Play Store readiness (com.nbpropertytech.propkart), universal algorithmic CAPTCHA bot defense, RFC 6238 TOTP 2FA, dynamic support and two-stage recycle bin recovery, and automated Round-Robin lead allocation.",
     tech: [
@@ -50,9 +50,9 @@ export const projects = [
       "Comprehensive Mobile Design System & App Shell: Architected 95-file mobile foundation (Steps 3.0–3.7 migration, 20,000+ LOC) with responsive bottom navigation, contextual outcome sheets, and full BLoC reactive state",
       "Enterprise PostgreSQL Migrations (84 to 93): Scaled database schema with persistent builder indexing, search document vectors, campaign lead manual sales reassignment, and foreign key integrity",
       "Site Visit Historical Tracking Engine: Engineered PostgreSQL Migrations 38 & 39 establishing immutable site visit audit logs, telecaller outcome sync, and CNR re-dial workflows",
-      "100/100 Security Audit: Passed all 37 automated security dimensions including RFC 6238 TOTP two-factor authentication and mathematical algorithmic CAPTCHA bot defense",
+      "Internal Security Audit (37/37): Passed all 37 automated security dimensions including RFC 6238 TOTP two-factor authentication and mathematical algorithmic CAPTCHA bot defense",
       "WebGL & CanvasKit Shader Stabilization: Authored GPU shader prevention architecture eliminating web runtime crashes across low-end mobile devices and browser viewports",
-      "Offline-First Architecture: Embedded Isar NoSQL database yielding 2–8ms read latency for hundreds of listings, delivering perceived zero-latency (0ms wait) with zero blocking UI spinners",
+      "Offline-First Architecture: Embedded Isar NoSQL database yielding 2–8ms read latency for hundreds of listings, delivering low-latency (2–8ms) local reads with zero blocking UI spinners",
       "Deterministic Conflict Resolution: Outbox mutation queue with strict timestamp-based Server-Wins policy to prevent stale overwrites across low-connectivity field environments",
       "Multi-Channel Ingestion & Deduplication: Sub-second (<1s) webhooks for Meta Lead Ads and Housing.com with 24-hour cryptographic lead deduplication and automated Round-Robin agent routing"
     ]
@@ -201,10 +201,10 @@ export const projects = [
     filterCategory: "crm",
     date: "June 2026 – Present",
     status: "Production Live",
-    badge: "Live: crm.nbdeveloper.co.in",
+    badge: "Live: crm.nbsince1946.com",
     tagline: "High-security ERP & Human Resource system with AES-256 field encryption, Hasura GraphQL, and Whisper AI voice note transcription.",
     description:
-      "A comprehensive Human Resource & Enterprise Resource Management System engineered for NB Developers, deployed live on crm.nbdeveloper.co.in. Features employee profile workflows, sensitive identity documentation with AES-256-CBC field encryption (Aadhaar & PAN encrypted at rest), document uploads via Cloudinary, Hasura GraphQL Engine, Redis session cache, append-only audit logging for sensitive writes, LiveKit realtime video calling, OpenAI Whisper voice transcription, and a cross-platform Flutter companion client.",
+      "A comprehensive Human Resource & Enterprise Resource Management System engineered for NB Developers, deployed live on crm.nbsince1946.com. Features employee profile workflows, sensitive identity documentation with AES-256-CBC field encryption (Aadhaar & PAN encrypted at rest), document uploads via Cloudinary, Hasura GraphQL Engine, Redis session cache, append-only audit logging for sensitive writes, LiveKit realtime video calling, OpenAI Whisper voice transcription, and a cross-platform Flutter companion client.",
     tech: [
       "Next.js 14",
       "TypeScript",
@@ -219,11 +219,11 @@ export const projects = [
       "Whisper AI",
       "Flutter"
     ],
-    liveUrl: "https://crm.nbdeveloper.co.in",
+    liveUrl: "https://crm.nbsince1946.com",
     playStoreUrl: null,
     featured: true,
     highlights: [
-      "Live Commercial Deployment: Accessible in production at crm.nbdeveloper.co.in for enterprise internal operations",
+      "Live Commercial Deployment: Accessible in production at crm.nbsince1946.com for enterprise internal operations",
       "Comparison Sheet (CS) & PO Procurement Pipeline: Automated multi-vendor quotation comparison generator printing official Comparison Sheets and drafting formal Purchase Orders",
       "Full-Lifecycle Activity & Navigation Audit Log: Captures user movements, navigation routes, and interaction clicks across Flutter, Web, and Backend with advanced date & module filtering (excluding heartbeats)",
       "Global Lead Dialing Standardization: Auto-detecting and editable international country dialing codes in lead editing dialogs for NRI investor pipelines",
@@ -677,7 +677,7 @@ export const projects = [
     featured: false,
     highlights: [
       "Automated PDF Data Extraction: Python pipeline parsing non-standard bank statements and ledger sheets into structured records",
-      "Local SQLite Storage: Completely offline, air-gapped data persistence guaranteeing 100% financial confidentiality",
+      "Local SQLite Storage: Completely offline, air-gapped data persistence keeping financial data stored locally offline",
       "Interactive Ledger Grid: High-speed DataTables filtering, sorting, credit/debit totals, and balance reconciliation",
       "Discrepancy Detection: Flags arithmetic irregularities between running account balances and recorded transaction rows"
     ]

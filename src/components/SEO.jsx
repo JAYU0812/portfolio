@@ -16,14 +16,14 @@ export default function SEO({
   const location = useLocation();
 
   const siteTitle = title 
-    ? `${title} | Soni Jaykumar — Top Software Engineer in Gujarat`
-    : "Soni Jaykumar Hasmukh | Top Software Engineer in Gujarat | Lead Mobile & Full Stack Architect";
+    ? `${title} | Soni Jaykumar — Software Engineer in Gujarat`
+    : "Soni Jaykumar Hasmukh | Software Engineer in Gujarat | Lead Mobile & Full Stack Architect";
 
   const metaDescription = description || 
-    "Portfolio of Soni Jaykumar Hasmukh (Jay Soni) — Recognized as a Top Software Engineer in Gujarat and Award-Winning Lead Mobile & Full-Stack Architect. Specialist in Flutter (Target SDK 36), Native Android (Kotlin/Compose), React, Node.js/NestJS, Isar NoSQL (2-8ms reads), and Enterprise PropTech systems in Ahmedabad, Gujarat.";
+    "Portfolio of Soni Jaykumar Hasmukh (Jay Soni) — Software Engineer in Gujarat and Lead Mobile & Full-Stack Architect. Specialist in Flutter (Target SDK 36), Native Android (Kotlin/Compose), React, Node.js/NestJS, Isar NoSQL (2-8ms reads), and Enterprise PropTech systems in Ahmedabad, Gujarat.";
 
   const metaKeywords = keywords || 
-    "Software Engineer in Gujarat, Top Software Engineer in Gujarat, Best Software Engineer in Gujarat, Lead Mobile Architect Gujarat, Software Engineer Ahmedabad, Top Software Developer Gujarat, Flutter Developer Gujarat, Best Mobile App Developer Ahmedabad Gujarat, Full Stack Developer in Gujarat, Soni Jaykumar, Jay Soni, Offline First Architecture, Isar Database, PropKart CRM, NestJS Developer Gujarat, Hire Software Engineer Gujarat";
+    "Software Engineer in Gujarat, Software Engineer in Gujarat, Lead Mobile Architect Gujarat, Software Engineer Ahmedabad, Top Software Developer Gujarat, Flutter Developer Gujarat, Full Stack Developer in Gujarat, Soni Jaykumar, Jay Soni, Offline First Architecture, Isar Database, PropKart CRM, NestJS Developer Gujarat, Hire Software Engineer Gujarat";
 
   const canonicalUrl = canonical || `${BASE_URL}${location.pathname === "/" ? "" : location.pathname}`;
 
@@ -94,7 +94,7 @@ export default function SEO({
           "url": BASE_URL,
           "image": `${BASE_URL}/og-cover.svg`,
           "jobTitle": "Lead Mobile & Full-Stack Architect",
-          "description": "Award-Winning Lead Mobile & Full-Stack Architect specializing in Flutter, React, NestJS, Isar NoSQL (Offline-First), and Enterprise PropTech.",
+          "description": "Lead Mobile & Full-Stack Architect specializing in Flutter, React, NestJS, Isar NoSQL (Offline-First), and Enterprise PropTech.",
           "telephone": "+91 79903 61109",
           "email": "jay0812soni@gmail.com",
           "address": {

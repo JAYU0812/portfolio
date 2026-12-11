@@ -412,7 +412,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="font-bold text-sm sm:text-base">Direct WhatsApp Chat</h3>
-                  <p className="text-xs text-emerald-400 font-mono">Instant response channel</p>
+                  <p className="text-xs text-emerald-400 font-mono">Direct WhatsApp channel</p>
                 </div>
               </div>
               <p className="text-xs text-[#A4ACB9] mb-4 sm:mb-5 leading-relaxed">
@@ -681,7 +681,7 @@ export default function Contact() {
               </div>
               <div>
                 <h3 className="text-base font-bold text-[#121316]">Connect via WhatsApp</h3>
-                <p className="text-xs text-[#7A7E89]">Instant response with project receipt</p>
+                <p className="text-xs text-[#7A7E89]">Direct WhatsApp & email receipt</p>
               </div>
             </div>
 

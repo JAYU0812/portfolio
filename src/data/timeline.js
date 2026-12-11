@@ -69,11 +69,11 @@ export const timelineEvents = [
     badge: "Current Role",
     summary: "Architecting and maintaining enterprise PropTech, ERP, and cloud storage systems at NB Developers.",
     details: [
-      "Engineered Offline-First Flutter client with Isar local database for PropKart CRM & OS (live: propkart.nbpropertytech.com), achieving 100/100 security audit score and Target SDK 36 Google Play readiness.",
+      "Engineered Offline-First Flutter client with Isar local database for PropKart CRM & OS (live: propkart.nbpropertytech.com), achieving internal security audit (37/37 checks passed) and Target SDK 36 Google Play readiness.",
       "Architected 95-file Mobile Foundation & Design System (20,000+ LOC) with native app shells, reactive BLoC state, contextual telecaller outcome sheets, and WebGL CanvasKit stabilization.",
       "Engineered Site Visit Historical Tracking Engine (PostgreSQL Migrations 38 & 39) with outcome synchronization and automated Round-Robin lead allocation.",
       "Launched the public PropKart Listing directory (live: listing.nbpropertytech.com) and PropKart Connect dynamic intake engine (live: propconnect.nbpropertytech.com).",
-      "Architected NB-HRMS / ERP (live: crm.nbdeveloper.co.in) with Next.js 14, Hasura GraphQL, Prisma v6, PostgreSQL, AES-256 field encryption, and Whisper AI.",
+      "Architected NB-HRMS / ERP (live: crm.nbsince1946.com) with Next.js 14, Hasura GraphQL, Prisma v6, PostgreSQL, AES-256 field encryption, and Whisper AI.",
       "Built TechDrive enterprise cloud document management (live: techdrive.nbpropertytech.com) and NB Legacy Tower campaign portal (live: nblegacy.nbsince1946.com)."
     ]
   },

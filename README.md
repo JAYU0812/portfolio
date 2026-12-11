@@ -5,7 +5,7 @@
 
 [![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-portfolio--iota--nine--7b2v5ah7u8.vercel.app-C27803?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolio-iota-nine-7b2v5ah7u8.vercel.app/)
 [![PropKart CRM](https://img.shields.io/badge/PropKart_CRM-propkart.nbpropertytech.com-159B73?style=for-the-badge&logo=googlechrome&logoColor=white)](https://propkart.nbpropertytech.com)
-[![NB-HRMS ERP](https://img.shields.io/badge/NB--HRMS-crm.nbdeveloper.co.in-10B981?style=for-the-badge&logo=googlechrome&logoColor=white)](https://crm.nbdeveloper.co.in)
+[![NB-HRMS ERP](https://img.shields.io/badge/NB--HRMS-crm.nbsince1946.com-10B981?style=for-the-badge&logo=googlechrome&logoColor=white)](https://crm.nbsince1946.com)
 [![TechDrive](https://img.shields.io/badge/TechDrive-techdrive.nbpropertytech.com-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://techdrive.nbpropertytech.com/)
 [![NB Legacy Tower](https://img.shields.io/badge/NB_Legacy_Tower-nblegacy.nbsince1946.com-D97706?style=for-the-badge&logo=googlechrome&logoColor=white)](https://nblegacy.nbsince1946.com/)
 [![Google Play](https://img.shields.io/badge/Google_Play_Store-2_Apps_Published-0F766E?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.hssolutiontech.ParichaySammelan)
@@ -22,7 +22,7 @@
 I am **Soni Jaykumar**, a Lead Mobile & Full-Stack Software Engineer based in Ahmedabad, India, specializing in **Flutter**, **React**, **Node.js**, **Supabase / PostgreSQL**, and **high-performance Offline-First architectures**.
 
 * **Live Personal Portfolio**: [https://portfolio-iota-nine-7b2v5ah7u8.vercel.app/](https://portfolio-iota-nine-7b2v5ah7u8.vercel.app/)
-* Currently serving as **Lead Mobile & Full-Stack Architect** at **NB Developers (NB Property Tech)**, engineering enterprise platforms including **PropKart Real-Estate CRM & OS (v2.1.3+13, evolved from NB Listings)**, **NB-HRMS & ERP (live on crm.nbdeveloper.co.in)**, **TechDrive Cloud (live on techdrive.nbpropertytech.com)**, and **NB Legacy Tower (live on nblegacy.nbsince1946.com)**.
+* Currently serving as **Lead Mobile & Full-Stack Architect** at **NB Developers (NB Property Tech)**, engineering enterprise platforms including **PropKart Real-Estate CRM & OS (v2.1.3+13, evolved from NB Listings)**, **NB-HRMS & ERP (live on crm.nbsince1946.com)**, **TechDrive Cloud (live on techdrive.nbpropertytech.com)**, and **NB Legacy Tower (live on nblegacy.nbsince1946.com)**.
 
 ---
 
@@ -30,11 +30,11 @@ I am **Soni Jaykumar**, a Lead Mobile & Full-Stack Software Engineer based in Ah
 
 | Architectural Layer | Implementation Technology | Production Benchmark | Operational Impact |
 |---|---|---|---|
-| **Local Read Latency** | Embedded Isar NoSQL (v3.1.0) | **2ms – 8ms** | Perceived zero-latency (0ms wait); zero blocking UI spinners |
+| **Local Read Latency** | Embedded Isar NoSQL (v3.1.0) | **2ms – 8ms** | Low-latency local reads (2–8ms); zero blocking UI spinners |
 | **Batch Write Speed** | Isar Atomic Transactions | **10ms – 25ms** | Groups 100+ property listings & mutation outboxes without UI frame drops |
 | **Lead Ad Ingestion** | Meta Graph API & Webhook Triad | **&lt; 1 Second** | Instant lead routing from Facebook / Instagram ads to telecaller desks |
 | **Socket Batching** | Phoenix Channels & Supabase Realtime | **100ms Debounce** | Eliminates UI thread lockups during high-volume server sync events |
-| **Outbox Replay** | Deterministic Server-Wins Queue | **Deterministic Sync** | Guarantees zero data loss or stale overwrites when agents leave basement offline zones |
+| **Outbox Replay** | Deterministic Server-Wins Queue | **Deterministic Sync** | Guarantees offline mutation queuing to prevent data loss or stale overwrites when agents leave basement offline zones |
 
 ---
 
@@ -50,12 +50,12 @@ I am **Soni Jaykumar**, a Lead Mobile & Full-Stack Software Engineer based in Ah
   - Multi-channel ingestion triad routing Meta Lead Ads (<1s push) and Google Sheets into telecaller CRM queues with automated +91 normalization and deduplication.
   - Lead Understanding Engine computing 0–100% completeness score and 1-tap WhatsApp deep-links.
 
-### 2. [NB-HRMS — Enterprise CRM, HRMS & ERP Platform](https://crm.nbdeveloper.co.in)
+### 2. [NB-HRMS — Enterprise CRM, HRMS & ERP Platform](https://crm.nbsince1946.com)
 * **Platform**: Full-Stack Enterprise System (Next.js 14, Hasura, PostgreSQL, Express 5, Flutter)
-* **Live Production URL**: [https://crm.nbdeveloper.co.in](https://crm.nbdeveloper.co.in)
+* **Live Production URL**: [https://crm.nbsince1946.com](https://crm.nbsince1946.com)
 * **Tech Stack**: Next.js 14 App Router, TypeScript, Tailwind CSS, Express 5, Prisma v6, PostgreSQL 15, Hasura GraphQL Engine, Redis, AES-256-CBC, Cloudinary, LiveKit WebRTC, Whisper AI
 * **Highlights**:
-  - Live production deployment at `crm.nbdeveloper.co.in` serving enterprise internal operations.
+  - Live production deployment at `crm.nbsince1946.com` serving enterprise internal operations.
   - Field-level AES-256-CBC encryption for government identity documents (Aadhaar and PAN) at rest.
   - Append-only audit logging engine calculating field-level diffs on every sensitive write for compliance.
   - Hasura GraphQL layer with unified PostgreSQL relationship stitching and LiveKit WebRTC video calling.

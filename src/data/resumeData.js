@@ -6,8 +6,8 @@
 export const resumeData = {
   personal: {
     name: "SONI JAYKUMAR HASMUKH",
-    title: "Top Software Engineer in Gujarat | Lead Mobile & Full Stack Architect | Flutter, Kotlin, React, Electron & Enterprise Systems Specialist",
-    email: "sonijaykumar0812@gmail.com",
+    title: "Software Engineer in Gujarat | Lead Mobile & Full Stack Architect | Flutter, Kotlin, React, Electron & Enterprise Systems Specialist",
+    email: "jay0812soni@gmail.com",
     phone: "+91 79903 61109",
     location: "Science City, Ahmedabad, Gujarat, India",
     github: "https://github.com/JAYU0812",
@@ -16,7 +16,7 @@ export const resumeData = {
   },
 
   summary:
-    "Recognized as a Top Software Engineer in Gujarat and Award-Winning Lead Mobile & Full Stack Architect (Certificate of Appreciation from NB Infra Projects Limited, Since 1946). Specialist in Flutter, Kotlin & Jetpack Compose, React, Electron, Node.js/NestJS, and PostgreSQL. Deep expertise in high-performance Offline-First architectures (Isar NoSQL yielding 2–8ms reads), unified mobile design systems and app shells, multi-threaded Windows desktop systems (Node.js worker_threads in J-Gallery, TwinLink Continuum zero-latency P2P sockets), 2 Google Play Store publications (Target SDK 36 ready), Natural Language AI search engines, and commercial jewellery retail ERP ecosystems with real-time MCX bullion feeds and proprietary GST billing engines. Currently leading mobile and full-stack architecture at NB Developers / NB PropertyTech in Science City, Ahmedabad, Gujarat.",
+    "Software Engineer in Gujarat and Lead Mobile & Full-Stack Architect (Certificate of Appreciation from NB Infra Projects Limited, Since 1946). Specialist in Flutter, Kotlin & Jetpack Compose, React, Electron, Node.js/NestJS, and PostgreSQL. Deep expertise in high-performance Offline-First architectures (Isar NoSQL yielding 2–8ms reads), unified mobile design systems and app shells, multi-threaded Windows desktop systems (Node.js worker_threads in J-Gallery, TwinLink Continuum low-latency LAN P2P sockets), 2 Google Play Store publications (Target SDK 36 ready), Natural Language AI search engines, and commercial jewellery retail ERP ecosystems with real-time MCX bullion feeds and proprietary GST billing engines. Currently leading mobile and full-stack architecture at NB Developers / NB PropertyTech in Science City, Ahmedabad, Gujarat.",
 
   skills: {
     mobile: [
@@ -104,14 +104,14 @@ export const resumeData = {
       technologies: ["Flutter", "Dart", "Target SDK 36", "NestJS 10", "BLoC", "Riverpod", "Isar NoSQL", "PostgreSQL", "Node.js", "Next.js 15", "Docker", "Meta & Housing.com Webhooks", "TOTP 2FA"],
       coreBullets: [
         "Awarded Certificate of Appreciation (Reward and Recognition) by NB Infra Projects Limited (Since 1946), signed by Founder & Chairman Rahul D. Prajapati, for exceptional quarterly engineering leadership and zero-downtime architecture.",
-        "Architected and maintained production PropKart CRM & OS (v2.1.3+13, Target SDK 36, live on propkart.nbpropertytech.com) with 100/100 security audit score (37/37 checks), RFC 6238 TOTP 2FA, algorithmic CAPTCHA bot defense, dynamic support & recycle recovery, and 2ms–8ms read latency via embedded Isar NoSQL.",
+        "Architected and maintained production PropKart CRM & OS (v2.1.3+13, Target SDK 36, live on propkart.nbpropertytech.com) with internal security audit (37/37 checks passed) (37/37 checks), RFC 6238 TOTP 2FA, algorithmic CAPTCHA bot defense, dynamic support & recycle recovery, and 2ms–8ms read latency via embedded Isar NoSQL.",
         "Engineered Natural Language AI Search Engine across PropKart OS AppShell and PostgreSQL backend with debounced intent extraction, multi-tenant isolation, safe query telemetry, dynamic app_config system settings, and persistent builder schemas across 123 additive migrations.",
         "Architected PropKart Broker Portal (live: broker.nbpropertytech.com) using Flutter (Web, Mobile, Desktop), NestJS 10, and PostgreSQL 16 with two-tier governance queues, query builder matchmaking overhaul, packaged PropKartBrokerPortal.exe standalone Windows desktop client, and engineered PostgreSQL Migrations v1.26–v1.27 for locality sanitization across Ahmedabad & Gandhinagar.",
         "Launched official marketing portal (nbpropertytech.com) using Next.js 15, Docker, and GitHub Actions automated VPS CI/CD with Traefik SSL; engineered 95-file Mobile Foundation (20,000+ LOC) and NB-HRMS real-time GPS field trip tracking with geofence exit detection."
       ],
       bullets: [
         "Honored with Certificate of Appreciation (Reward and Recognition) by NB Infra Projects Limited (Since 1946), signed by Founder & Chairman Rahul D. Prajapati, for exceptional engineering performance, valuable quarterly contributions, and dedication to excellence.",
-        "Architected and maintained the production PropKart Real-Estate CRM & OS (v2.1.3+13, Target SDK 36, Package: com.nbpropertytech.propkart, live on propkart.nbpropertytech.com) with 100/100 security audit score (37/37 passed), RFC 6238 TOTP 2FA, algorithmic CAPTCHA bot defense, and 2ms–8ms read latency via embedded Isar NoSQL.",
+        "Architected and maintained the production PropKart Real-Estate CRM & OS (v2.1.3+13, Target SDK 36, Package: com.nbpropertytech.propkart, live on propkart.nbpropertytech.com) with internal security audit (37/37 checks passed) (37/37 passed), RFC 6238 TOTP 2FA, algorithmic CAPTCHA bot defense, and 2ms–8ms read latency via embedded Isar NoSQL.",
         "Engineered Natural Language AI Search Engine in PropKart OS and backend with debounced intent extraction, PostgreSQL multi-tenant isolation, safe query telemetry, dynamic app_config, and persistent builder schemas spanning 123 additive migrations.",
         "Architected PropKart Broker Portal (live: broker.nbpropertytech.com) using Flutter (Web, Mobile, Desktop), NestJS 10, and PostgreSQL 16 with two-tier governance queues (Queue A RERA Verified vs Queue B RERA Assistance), dynamic RBAC, tamper-evident audit logging, and Hostinger SSL SMTP.",
         "Packaged PropKartBrokerPortal.exe standalone Windows desktop application with SQLite3 FFI and multi-window management; engineered PostgreSQL Migrations v1.26 & v1.27 sanitizing broker locality broadcasts to authoritative Ahmedabad & Gandhinagar micro-markets (Science City, Ambli, Bodakdev, Bopal, Sindhu Bhavan Road, GIFT City).",
@@ -119,7 +119,7 @@ export const resumeData = {
         "Architected 95-file Mobile Foundation & Design System (Steps 3.0–3.7 migration, 20,000+ LOC) with native app shells, responsive bottom navigation, contextual telecaller outcome disposition sheets, and WebGL CanvasKit GPU shader stabilization.",
         "Engineered Site Visit Historical Tracking Engine (PostgreSQL Migrations 38 & 39) establishing immutable site visit audit logs, telecaller shift-gate availability, and automated Round-Robin lead allocation.",
         "Engineered the public PropKart Listing showcase directory (live: listing.nbpropertytech.com) and PropKart Connect dynamic form intake engine & operations panel (live: propconnect.nbpropertytech.com & panel.nbpropertytech.com) with 3-way lead sharing and vector PDF dossiers.",
-        "Expanded NB-HRMS Enterprise ERP & CRM platform (Flutter client nb_crm_flutter, Next.js 14, Express 5, Prisma 6, PostgreSQL, Redis, live on crm.nbdeveloper.co.in) featuring real-time GPS field trip tracking with geofence exit detection, double encryption (TRANSPORT_SECRET), sensitive data masking, bulk lead reassignment, and Whisper AI audio transcription.",
+        "Expanded NB-HRMS Enterprise ERP & CRM platform (Flutter client nb_crm_flutter, Next.js 14, Express 5, Prisma 6, PostgreSQL, Redis, live on crm.nbsince1946.com) featuring real-time GPS field trip tracking with geofence exit detection, double encryption (TRANSPORT_SECRET), sensitive data masking, bulk lead reassignment, and Whisper AI audio transcription.",
         "Built TechDrive: an enterprise cloud document vault and visual storage analytics portal (Flutter, BLoC, Firebase Firestore, FL Chart storage distribution engine).",
         "Created the Legacy Tower Campaign presentation platform with automated sub-2s Google Sheets webhook routing for instant high-ticket investor lead follow-ups.",
         "Implemented deterministic conflict resolution using an outbox mutation queue with timestamp Server-Wins policy, and a 100ms debounced stream batching pipeline for Phoenix WebSockets."
@@ -189,7 +189,7 @@ export const resumeData = {
       badge: "Production Live v2.1.3+13",
       technologies: "Flutter, Dart, Target SDK 36, Natural Language AI Search, BLoC, NestJS, PostgreSQL (123 Additive Migrations), Isar DB, TOTP 2FA",
       bullets: [
-        "Production PropTech OS with 2ms–8ms reads via embedded Isar NoSQL, Target SDK 36, and 100/100 security audit score (37/37 checks passed).",
+        "Production PropTech OS with 2ms–8ms reads via embedded Isar NoSQL, Target SDK 36, and internal security audit (37/37 checks passed) (37/37 checks passed).",
         "Engineered Natural Language AI Search Engine across AppShell & PostgreSQL backend with multi-tenant isolation, safe query telemetry, dynamic app_config, and automated Round-Robin lead allocation."
       ]
     },
@@ -234,7 +234,7 @@ export const resumeData = {
       technologies: "C# / .NET, Win32 API, P2P Sockets, Local Discovery, Dedicated RelayHost Tunneling",
       bullets: [
         "High-performance dual-component Windows desktop system software: TwinLink Continuum (v1.4.2 client) and TwinLink.RelayHost (v1.3.0 internet relay service).",
-        "Enables zero-latency local LAN linking for two Windows PCs for instant clipboard synchronization, high-speed file streaming, and seamless NAT traversal."
+        "Enables low-latency local LAN linking for two Windows PCs for instant clipboard synchronization, high-speed file streaming, and seamless NAT traversal."
       ]
     },
     {
@@ -258,7 +258,7 @@ export const resumeData = {
       badge: "Production Live v2.1.3+13",
       technologies: "Flutter, Dart, Target SDK 36, Natural Language AI Search, BLoC, Node.js, PostgreSQL (123 Additive Migrations), Isar DB, Meta Webhooks, TOTP 2FA",
       bullets: [
-        "Production-ready PropTech platform engineered with an Offline-First architecture (2–8ms reads), SDK 36, dynamic app_config, and 100/100 security score (37/37 checks).",
+        "Production-ready PropTech platform engineered with an Offline-First architecture (2–8ms reads), SDK 36, dynamic app_config, and internal security audit (37/37 checks passed) (37/37 checks).",
         "Engineered Natural Language AI Search Engine in AppShell and backend mapping conversational queries to tenant-isolated PostgreSQL results with zero raw query leakage.",
         "Features automated Round-Robin lead distribution, RFC 6238 TOTP 2FA, algorithmic CAPTCHA bot defense, and Housing.com & Meta Lead Ads webhooks with 24h deduplication."
       ]
@@ -309,12 +309,12 @@ export const resumeData = {
     },
     {
       name: "NB-HRMS — Enterprise CRM, HRMS & ERP Suite",
-      url: "https://crm.nbdeveloper.co.in",
-      displayUrl: "crm.nbdeveloper.co.in",
+      url: "https://crm.nbsince1946.com",
+      displayUrl: "crm.nbsince1946.com",
       badge: "Production Live",
       technologies: "Next.js 14, TypeScript, Express 5, Prisma v6, PostgreSQL 15, Hasura GraphQL, Redis, AES-256, Cloudinary, LiveKit, Whisper AI",
       bullets: [
-        "Comprehensive Human Resource & Enterprise ERP system deployed live on crm.nbdeveloper.co.in with AES-256 field encryption for identity documents.",
+        "Comprehensive Human Resource & Enterprise ERP system deployed live on crm.nbsince1946.com with AES-256 field encryption for identity documents.",
         "Hasura GraphQL layer with unified PostgreSQL relationship stitching, append-only audit logs, and LiveKit WebRTC video rooms."
       ]
     },
@@ -363,7 +363,7 @@ export const resumeData = {
       technologies: "C# / .NET, Win32 API, P2P Sockets, Local Discovery, Dedicated RelayHost Tunneling",
       bullets: [
         "High-performance dual-component Windows desktop system software: TwinLink Continuum (v1.4.2 client) and TwinLink.RelayHost (v1.3.0 internet relay service).",
-        "Enables zero-latency local LAN linking for two Windows PCs for instant clipboard synchronization, high-speed file streaming, and seamless NAT traversal."
+        "Enables low-latency local LAN linking for two Windows PCs for instant clipboard synchronization, high-speed file streaming, and seamless NAT traversal."
       ]
     },
     {
@@ -489,18 +489,18 @@ export const resumeData = {
     "22 Production Software Systems cataloged spanning Mobile, Full-Stack Web, and High-Performance Windows Desktop architectures.",
     "2x Published Applications on Google Play Store (Parichay Sammelan v1.1.0 QR Matchmaking & KITAAB Jeweller Ledger).",
     "5th Rank Hackathon Award — Smart Geofenced QR Haversine Spherical Attendance System.",
-    "Pioneered production Offline-First architecture yielding 2ms–8ms local Isar NoSQL reads and 100/100 Security Audit score."
+    "Pioneered production Offline-First architecture yielding 2ms–8ms local Isar NoSQL reads and internal security audit (37/37 passed)."
   ],
 
   achievements: [
     "Awarded Reward & Recognition Certificate of Appreciation from NB Infra Projects Limited (Signed by Founder & Chairman Rahul D. Prajapati).",
-    "Lead Architect of PropKart Property CRM on propkart.nbpropertytech.com (v2.1.3+13, Target SDK 36, 100/100 Security Audit Score).",
+    "Lead Architect of PropKart Property CRM on propkart.nbpropertytech.com (v2.1.3+13, Target SDK 36, Internal Security Audit (37/37 Passed)).",
     "Architected Natural Language AI Search Engine across PropKart OS AppShell and PostgreSQL backend with 123 additive migrations and dynamic app_config.",
     "Architected PropKart Broker Portal with two-tier approval governance, query builder criteria matchmaking overhaul, packaged PropKartBrokerPortal.exe standalone Windows desktop client, and PostgreSQL Migrations v1.26–v1.27.",
     "Launched official production marketing portal nbpropertytech.com with Next.js 15, Docker, enterprise Downloads suite, and GitHub Actions CI/CD to VPS.",
     "Architected 95-file Mobile Foundation & Design System (20,000+ LOC) with native app shells, reactive BLoC state, and WebGL CanvasKit stabilization.",
     "Architected J-Gallery: intelligent Windows media management system using Electron, React, TypeScript, and multi-threaded Node.js worker_threads with FFmpeg video thumbnail pipeline, disk caching, GPU rasterization, and <50ms startup checkpoint cache.",
-    "Architected TwinLink Continuum (v1.4.2) and RelayHost (v1.3.0) for zero-latency local LAN Windows PC linking and NAT traversal.",
+    "Architected TwinLink Continuum (v1.4.2) and RelayHost (v1.3.0) for low-latency local LAN Windows PC linking and NAT traversal.",
     "Engineered Site Visit Historical Tracking Engine with PostgreSQL Migrations 38 & 39 and automated Round-Robin lead allocation.",
     "Pioneered Offline-First local database sync architecture using embedded Isar NoSQL (2–8ms reads) and PostgreSQL cloud sync.",
     "Architected DevSync sovereign cryptographic P2P suite with Ed25519/X25519 encryption and zero-retention Vercel SSE relay.",

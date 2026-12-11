@@ -182,7 +182,7 @@ function buildVisitorAutoReplyHtml({ name, subject, message, channel, timestamp 
                   ⚡ Estimated Response Time:
                 </p>
                 <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #656A76;">
-                  I review all inbound technical inquiries personally and will reply as soon as possible (usually within a few hours). If your requirement is urgent, feel free to reach me directly on WhatsApp at <a href="https://wa.me/917990361109" style="color: #059669; font-weight: 600; text-decoration: none;">+91 79903 61109</a>.
+                  I review all inbound technical inquiries personally and will reply as soon as possible (typically within 1–2 business days). If your requirement is urgent, feel free to reach me directly on WhatsApp at <a href="https://wa.me/917990361109" style="color: #059669; font-weight: 600; text-decoration: none;">+91 79903 61109</a>.
                 </p>
               </div>
 
@@ -214,7 +214,7 @@ function buildVisitorAutoReplyHtml({ name, subject, message, channel, timestamp 
                         PropKart Real-Estate CRM &amp; OS (v2.1.3+13)
                       </h4>
                       <p style="margin: 0; font-size: 12px; color: #656A76; line-height: 1.4;">
-                        Apple-inspired Offline-First real estate operating system with embedded Isar NoSQL, Target SDK 36, and 100/100 security score.
+                        Apple-inspired Offline-First real estate operating system with embedded Isar NoSQL, Target SDK 36, and internal security audit (37/37 checks passed).
                       </p>
                     </td>
                     <td align="right" style="vertical-align: middle; padding-left: 12px;">

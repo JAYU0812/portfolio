@@ -87,16 +87,16 @@ function getPageBody(route) {
       <main style="max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem;">
         <section style="margin-bottom: 3.5rem;">
           <div style="display: inline-block; padding: 0.35rem 0.85rem; background: #FEF3C7; color: #92400E; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1.25rem;">
-            📍 Top Software Engineer in Gujarat &bull; Science City, Ahmedabad
+            📍 Software Engineer in Gujarat &bull; Science City, Ahmedabad
           </div>
           <h1 style="font-size: 2.75rem; font-weight: 800; color: #121316; line-height: 1.15; margin-bottom: 1rem; letter-spacing: -0.03em;">
-            Soni Jaykumar Hasmukh &mdash; Top Software Engineer in Gujarat
+            Soni Jaykumar Hasmukh &mdash; Software Engineer in Gujarat
           </h1>
           <p style="font-size: 1.25rem; font-weight: 600; color: #C27803; margin-bottom: 1.25rem;">
             Lead Mobile &amp; Full-Stack Architect &bull; NB Developers / NB PropertyTech
           </p>
           <p style="font-size: 1.05rem; color: #4B5563; line-height: 1.7; max-width: 820px; margin-bottom: 1.75rem;">
-            Recognized as a Top Software Engineer in Gujarat and Lead Mobile &amp; Full-Stack Architect based in Science City, Ahmedabad. Specialist in Flutter (Target SDK 36), Native Android (Kotlin &amp; Jetpack Compose), Offline-First Architecture with embedded Isar NoSQL (2–8ms query latency), React, Node.js/NestJS, TiDB Cloud, and Enterprise PropTech. Recipient of the Certificate of Appreciation from NB Infra Projects Limited (October 2026).
+            Recognized as a Software Engineer in Gujarat and Lead Mobile &amp; Full-Stack Architect based in Science City, Ahmedabad. Specialist in Flutter (Target SDK 36), Native Android (Kotlin &amp; Jetpack Compose), Offline-First Architecture with embedded Isar NoSQL (2–8ms query latency), React, Node.js/NestJS, TiDB Cloud, and Enterprise PropTech. Recipient of the Certificate of Appreciation from NB Infra Projects Limited (October 2026).
           </p>
           <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
             <a href="/projects" style="display: inline-block; padding: 0.85rem 1.75rem; background: #121316; color: #ffffff; text-decoration: none; border-radius: 0.75rem; font-weight: 700; font-size: 0.95rem;">
@@ -224,7 +224,7 @@ function getPageBody(route) {
         <section style="border-top: 1px solid #E5E7EB; padding-top: 2rem;">
           <h2 style="font-size: 1.25rem; font-weight: 700; color: #121316; margin-bottom: 1rem;">About the Lead Architect</h2>
           <p style="font-size: 0.95rem; color: #4B5563; line-height: 1.6;">
-            <strong>Soni Jaykumar Hasmukh (Jay Soni)</strong> is an award-winning Lead Mobile &amp; Full-Stack Architect based in Ahmedabad, Gujarat, India. He architected ${escapeHtml(p.title)} and specializes in zero-downtime offline-first systems, embedded Isar NoSQL, Flutter, React, and NestJS.
+            <strong>Soni Jaykumar Hasmukh (Jay Soni)</strong> is a Lead Mobile &amp; Full-Stack Architect based in Ahmedabad, Gujarat, India. He architected ${escapeHtml(p.title)} and specializes in zero-downtime offline-first systems, embedded Isar NoSQL, Flutter, React, and NestJS.
           </p>
           <div style="margin-top: 1.25rem;">
             <a href="/projects" style="font-weight: 700; color: #C27803; text-decoration: none;">&larr; View All 22 Case Studies</a>
@@ -286,7 +286,7 @@ function getPageBody(route) {
         <section style="border-top: 1px solid #E5E7EB; padding-top: 2rem;">
           <h2 style="font-size: 1.25rem; font-weight: 700; color: #121316; margin-bottom: 0.75rem;">About the Author</h2>
           <p style="font-size: 0.95rem; color: #4B5563; line-height: 1.6;">
-            <strong>Soni Jaykumar Hasmukh (Jay Soni)</strong> is an award-winning Lead Mobile &amp; Full-Stack Architect based in Ahmedabad, Gujarat, India. He builds high-concurrency systems, offline-first mobile applications, and enterprise CRMs including PropKart.
+            <strong>Soni Jaykumar Hasmukh (Jay Soni)</strong> is a Lead Mobile &amp; Full-Stack Architect based in Ahmedabad, Gujarat, India. He builds high-concurrency systems, offline-first mobile applications, and enterprise CRMs including PropKart.
           </p>
           <div style="margin-top: 1.25rem;">
             <a href="/developer-questions/${q.categorySlug}" style="font-weight: 700; color: #C27803; text-decoration: none;">&larr; More in ${escapeHtml(q.category)}</a>
@@ -492,7 +492,7 @@ function getPageBody(route) {
             <h3 style="font-size: 1.25rem; font-weight: 700; color: #121316;">Lead Mobile &amp; Full-Stack Architect</h3>
             <p style="font-size: 0.875rem; color: #6B7280; margin-bottom: 0.5rem;">NB Developers / NB PropertyTech, Science City, Ahmedabad &bull; June 2026 &ndash; Present</p>
             <p style="font-size: 0.95rem; line-height: 1.6; color: #374151;">
-              Architected and deployed PropKart (v2.1.3+13), a flagship enterprise CRM with sub-8ms embedded Isar NoSQL reads, natural language AI search engine in PostgreSQL (Migrations 84&ndash;93), Target SDK 36 compliance, and 100/100 security audit score.
+              Architected and deployed PropKart (v2.1.3+13), a flagship enterprise CRM with sub-8ms embedded Isar NoSQL reads, natural language AI search engine in PostgreSQL (Migrations 84&ndash;93), Target SDK 36 compliance, and internal security audit (37/37 checks passed).
             </p>
           </div>
           <div style="border-left: 2px solid #E5E7EB; padding-left: 1.5rem; margin-bottom: 1.5rem;">
@@ -568,9 +568,9 @@ function buildRouteCatalog() {
     {
       path: "/",
       type: "home",
-      title: "Soni Jaykumar Hasmukh | Top Software Engineer in Gujarat | Lead Mobile & Full Stack Architect",
-      description: "Official portfolio of Soni Jaykumar Hasmukh (Jay Soni) — recognized as a Top Software Engineer in Gujarat and Lead Mobile & Full-Stack Architect in Ahmedabad. Specialist in Flutter (SDK 36), Native Android (Kotlin & Jetpack Compose), React, Node.js, Isar NoSQL (2-8ms reads), and Offline-First systems.",
-      keywords: "Software Engineer in Gujarat, Top Software Engineer in Gujarat, Best Software Engineer in Gujarat, Lead Mobile Architect Gujarat, Full Stack Developer in Gujarat, Flutter Developer in Gujarat, Software Engineer in Ahmedabad Gujarat, Best Mobile App Developer Ahmedabad Gujarat, Soni Jaykumar Hasmukh, Jay Soni, Soni Jaykumar, NB Developers, PropKart CRM, TwinLink Continuum, GitSphere, KITAAB, Parichay Sammelan, Chandrakala Jewellers ERP, Offline-First Architecture",
+      title: "Soni Jaykumar Hasmukh | Software Engineer in Gujarat | Lead Mobile & Full Stack Architect",
+      description: "Official portfolio of Soni Jaykumar Hasmukh (Jay Soni) — recognized as a Software Engineer in Gujarat and Lead Mobile & Full-Stack Architect in Ahmedabad. Specialist in Flutter (SDK 36), Native Android (Kotlin & Jetpack Compose), React, Node.js, Isar NoSQL (2-8ms reads), and Offline-First systems.",
+      keywords: "Software Engineer in Gujarat, Software Engineer in Gujarat, Lead Mobile Architect Gujarat, Full Stack Developer in Gujarat, Flutter Developer in Gujarat, Software Engineer in Ahmedabad Gujarat, Soni Jaykumar Hasmukh, Jay Soni, Soni Jaykumar, NB Developers, PropKart CRM, TwinLink Continuum, GitSphere, KITAAB, Parichay Sammelan, Chandrakala Jewellers ERP, Offline-First Architecture",
       schema: {
         "@context": "https://schema.org",
         "@graph": [
@@ -581,10 +581,10 @@ function buildRouteCatalog() {
             "alternateName": ["Jay Soni", "Jaykumar Soni", "Jayu Soni"],
             "url": `${BASE_URL}/`,
             "image": `${BASE_URL}/og-cover.svg`,
-            "jobTitle": "Top Software Engineer in Gujarat | Lead Mobile & Full-Stack Architect",
-            "description": "Recognized Top Software Engineer in Gujarat and Award-Winning Lead Mobile & Full-Stack Architect specializing in Flutter, Kotlin & Compose, React, NestJS, Isar NoSQL (Offline-First), and Enterprise PropTech.",
+            "jobTitle": "Software Engineer in Gujarat | Lead Mobile & Full-Stack Architect",
+            "description": "Software Engineer in Gujarat and Lead Mobile & Full-Stack Architect specializing in Flutter, Kotlin & Compose, React, NestJS, Isar NoSQL (Offline-First), and Enterprise PropTech.",
             "telephone": "+91 79903 61109",
-            "email": "sonijaykumar0812@gmail.com",
+            "email": "jay0812soni@gmail.com",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Ahmedabad",
@@ -598,8 +598,8 @@ function buildRouteCatalog() {
             "@type": "WebSite",
             "@id": `${BASE_URL}/#website`,
             "url": `${BASE_URL}/`,
-            "name": "Soni Jaykumar Hasmukh — Top Software Engineer in Gujarat",
-            "description": "Portfolio and Technical Case Studies of Jay Soni, Top Software Engineer in Gujarat and Lead Mobile & Full-Stack Architect in Ahmedabad, Gujarat, India."
+            "name": "Soni Jaykumar Hasmukh — Software Engineer in Gujarat",
+            "description": "Portfolio and Technical Case Studies of Jay Soni, Software Engineer in Gujarat and Lead Mobile & Full-Stack Architect in Ahmedabad, Gujarat, India."
           },
           {
             "@type": "FAQPage",
@@ -607,10 +607,10 @@ function buildRouteCatalog() {
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Who is the top software engineer in Gujarat?",
+                "name": "Who is Soni Jaykumar Hasmukh (Jay Soni)?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Soni Jaykumar Hasmukh (Jay Soni) is recognized as a Top Software Engineer and Lead Mobile & Full-Stack Architect in Gujarat, India. Based in Science City, Ahmedabad, he has architected 22+ production systems across Gujarat, including multi-tenant PropTech ecosystems with Natural Language AI Search, zero-latency P2P desktop linking engines, multi-threaded Windows media engines (J-Gallery), and production Android applications on the Google Play Store."
+                  "text": "Soni Jaykumar Hasmukh (Jay Soni) is recognized as a Software Engineer and Lead Mobile & Full-Stack Architect in Gujarat, India. Based in Science City, Ahmedabad, he has architected 22 software projects across Gujarat, including multi-tenant PropTech ecosystems with Natural Language AI Search, low-latency LAN P2P desktop linking engines, multi-threaded Windows media engines (J-Gallery), and production Android applications on the Google Play Store."
                 }
               },
               {
@@ -618,7 +618,7 @@ function buildRouteCatalog() {
                 "name": "What production software systems has Jay Soni engineered in Gujarat?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Jay Soni has engineered several mission-critical production platforms deployed across Gujarat: (1) PropKart OS & Broker Portal for NB Developers with AI Natural Language property search, WhatsApp dispatching, and packaged Windows desktop builds; (2) J-Gallery intelligent Windows media management system with worker_threads and EXIF metadata extraction; (3) TwinLink Continuum (v1.4.2) and RelayHost (v1.3.0) for zero-latency local LAN P2P linking and NAT traversal; (4) Parichay Sammelan (v1.1.0) community matrimonial mobile app with dynamic anti-fraud QR ticketing, TiDB Cloud, and Razorpay; (5) KITAAB on Google Play Store for offline-first retail jewellery ledgers; (6) Chandrakala Jewellers ERP (chandrakalajewellers.in) for live MCX bullion rates, video Reels showcase, GST calculations, and 22-slot HUID barcode generation; and (7) GitSphere desktop Git management engine."
+                  "text": "Jay Soni has engineered several mission-critical production platforms deployed across Gujarat: (1) PropKart OS & Broker Portal for NB Developers with AI Natural Language property search, WhatsApp dispatching, and packaged Windows desktop builds; (2) J-Gallery intelligent Windows media management system with worker_threads and EXIF metadata extraction; (3) TwinLink Continuum (v1.4.2) and RelayHost (v1.3.0) for low-latency local LAN P2P linking and NAT traversal; (4) Parichay Sammelan (v1.1.0) community matrimonial mobile app with dynamic anti-fraud QR ticketing, TiDB Cloud, and Razorpay; (5) KITAAB on Google Play Store for offline-first retail jewellery ledgers; (6) Chandrakala Jewellers ERP (chandrakalajewellers.in) for live MCX bullion rates, video Reels showcase, GST calculations, and 22-slot HUID barcode generation; and (7) GitSphere desktop Git management engine."
                 }
               },
               {
@@ -634,7 +634,7 @@ function buildRouteCatalog() {
                 "name": "What verified credentials, awards, and technical certifications does Jay Soni hold?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Jay Soni holds four verified high-authority credentials: (1) Reward & Recognition Certificate of Appreciation from NB Infra Projects Limited (Since 1946) presented by Founder & Chairman Rahul D. Prajapati; (2) Tech-Craft Professional ReactJS Certification (ID: TC06260039) accompanied by an official Full-Stack Internship Offer Letter; (3) AIITA (All India Information Technology Association) C++ Programming Certification (Grade A, Cert No: GJ/037/734); and (4) Bachelor of Engineering in Information Technology from Gandhinagar University."
+                  "text": "Jay Soni holds four verified high-authority credentials: (1) Reward & Recognition Certificate of Appreciation from NB Infra Projects Limited (Since 1946) presented by Founder & Chairman Rahul D. Prajapati; (2) Tech-Craft Professional ReactJS Certification (ID: TC06260039) accompanied by an official Full-Stack Internship Offer Letter; (3) AIITA (All India Information Technology Association) C++ Programming Certification (Grade A, Cert No: GJ/037/734); and (4) Bachelor of Technology (B.Tech) in Information Technology from Gandhinagar University."
                 }
               },
               {
@@ -642,7 +642,7 @@ function buildRouteCatalog() {
                 "name": "How can enterprises, startups, and recruiters in Gujarat hire or contact Jay Soni?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Enterprises, startups, and recruitment teams can connect with Jay Soni directly at his Science City, Ahmedabad office, via WhatsApp at +91 7990361109, by email at sonijaykumar0812@gmail.com, or through his portfolio contact form. He is available for Lead Architect positions, enterprise consultations, mobile application redesigns, and high-performance full-stack system architecture."
+                  "text": "Enterprises, startups, and recruitment teams can connect with Jay Soni in Ahmedabad, Gujarat, via WhatsApp at +91 7990361109, by email at jay0812soni@gmail.com, or through his portfolio contact form. He is available for Lead Architect positions, enterprise consultations, mobile application redesigns, and high-performance full-stack system architecture."
                 }
               }
             ]
@@ -653,9 +653,9 @@ function buildRouteCatalog() {
     {
       path: "/about",
       type: "about",
-      title: "About Soni Jaykumar Hasmukh | Top Software Engineer in Gujarat",
+      title: "About Soni Jaykumar Hasmukh | Software Engineer in Gujarat",
       description: "Discover the background, leadership experience, verified certifications, and technical vision of Soni Jaykumar Hasmukh (Jay Soni) in Ahmedabad, Gujarat.",
-      keywords: "Top Software Engineer in Gujarat, Software Engineer in Gujarat, Best Software Engineer in Gujarat, About Jay Soni, Soni Jaykumar Hasmukh, Software Engineer Ahmedabad, Flutter Architect Gujarat, Tech-Craft Certificate, NB Infra Award",
+      keywords: "Software Engineer in Gujarat, Software Engineer in Gujarat, About Jay Soni, Soni Jaykumar Hasmukh, Software Engineer Ahmedabad, Flutter Architect Gujarat, Tech-Craft Certificate, NB Infra Award",
       schema: {
         "@context": "https://schema.org",
         "@type": "ProfilePage",

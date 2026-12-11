@@ -92,7 +92,7 @@ export const DEVELOPER_QUESTIONS = [
     categorySlug: "flutter",
     category: "Flutter & Mobile",
     title: "How to Build an Offline-First Flutter Application Using Isar?",
-    question: "What is the architectural blueprint for designing a production Flutter application that guarantees 0ms perceived UI latency and functions seamlessly in offline environments using an embedded Isar NoSQL database?",
+    question: "What is the architectural blueprint for designing a production Flutter application that delivers low-latency (2–8ms) local UI reads and functions seamlessly in offline environments using an embedded Isar NoSQL database?",
     shortAnswer: "An offline-first Flutter application decouples user interactions from remote network calls by reading and writing immediately to an embedded local database (such as Isar). An Outbox Mutation Queue records changes locally with monotonic timestamps, which a background sync engine subsequently dispatches to the server with deterministic conflict resolution.",
     difficulty: "Advanced",
     readingTime: "8 min read",
@@ -393,7 +393,7 @@ Future<void> saveLeadOffline(LeadEntity lead) async {
       {
         id: "local-merge",
         title: "3. Merging Live Events into Local Cache",
-        content: `Notice the key architectural pattern: **The Realtime listener does not emit to the UI.**\n\nInstead, it updates the local Isar database. Because the UI is watching an Isar query (\`isar.leadEntitys.filter().watchLazy()\`), the UI updates automatically through the existing reactive pipeline. This guarantees zero duplicate rendering logic.`
+        content: `Notice the key architectural pattern: **The Realtime listener does not emit to the UI.**\n\nInstead, it updates the local Isar database. Because the UI is watching an Isar query (\`isar.leadEntitys.filter().watchLazy()\`), the UI updates automatically through the existing reactive pipeline. This avoids duplicate rendering logic.`
       },
       {
         id: "reconnection-strategy",
@@ -594,7 +594,7 @@ LIMIT 500;`
       {
         id: "crm-requirements",
         title: "1. Core Architectural Requirements",
-        content: `Building a real-world enterprise CRM (like PropKart) is vastly different from a simple CRUD demo. It requires:\n\n- **Role Isolation:** Admins see all revenue KPIs; Team Leaders manage allocated clusters; Telecallers only see their assigned lead call queues.\n- **Zero-Latency Search:** Telecallers handle 100+ inbound calls daily; finding a customer record by partial phone or name must execute under 50ms.\n- **Multi-Channel Ingestion:** Instant lead ingestion from Meta Lead Ads, Housing.com, 99acres, and WhatsApp with deduplication.`
+        content: `Building a real-world enterprise CRM (like PropKart) is vastly different from a simple CRUD demo. It requires:\n\n- **Role Isolation:** Admins see all revenue KPIs; Team Leaders manage allocated clusters; Telecallers only see their assigned lead call queues.\n- **Low-Latency Search:** Telecallers handle 100+ inbound calls daily; finding a customer record by partial phone or name must execute under 50ms.\n- **Multi-Channel Ingestion:** Instant lead ingestion from Meta Lead Ads, Housing.com, 99acres, and WhatsApp with deduplication.`
       },
       {
         id: "backend-nest",
@@ -635,7 +635,7 @@ ON leads (organization_id, assigned_agent_id, stage);`
       {
         id: "case-study",
         title: "5. Real-World Proof: PropKart CRM",
-        content: `In **PropKart CRM**, this architecture achieved:\n- 100/100 automated security audit score (37/37 checks passed).\n- 24-hour cryptographic lead deduplication preventing wasted sales rep calls.\n- 0ms perceived latency for field agents operating in remote project locations.`
+        content: `In **PropKart CRM**, this architecture achieved:\n- internal automated security audit (37/37 checks passed) (37/37 checks passed).\n- 24-hour cryptographic lead deduplication preventing wasted sales rep calls.\n- 2–8ms local read latency for field agents operating in remote project locations.`
       }
     ]
   },
