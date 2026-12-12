@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Hathvagu</title>
+  <style>
+    :root {
+      --bg: #f7f5f1;
+      --card: #ffffff;
+      --accent: #fde3c6;
+      --text: #2a1d12;
+      --muted: #6b5a4b;
+      --border: #e6dfd5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14120f;
+        --card: #1e1a16;
+        --accent: #3a2717;
+        --text: #f5efe8;
+        --muted: #b8aa9c;
+        --border: #332b23;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--accent);
+      padding: 2rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.75rem;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    main {
+      padding: 1.75rem 1.25rem 3rem;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.15rem;
+    }
+    ul {
+      padding-left: 1.25rem;
+      margin: 0.5rem 0 0;
+    }
+    li + li {
+      margin-top: 0.45rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Privacy Policy for Hathvagu</h1>
+      <p>Package: <code>com.pocketcheck.hathvagu</code> &middot; Effective Date: December 12, 2026</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Overview</h2>
+      <p>
+        Hathvagu ("the App") is a personal checklist, leaving-check, and item-reminder app.
+        Your privacy is important to us: Hathvagu is designed to work locally on your device
+        without requiring an account, and we do not sell, rent, or share your personal data
+        with third-party advertisers or data brokers.
+      </p>
+    </section>
+
+    <section>
+      <h2>Data Stored on Your Device</h2>
+      <p>
+        All app data—including your checklists, saved places, reminders, saved Bluetooth items,
+        Wi-Fi place names, and spot photos—is stored locally on your device using Android
+        storage (WebView local storage and Android SharedPreferences). We do not operate a
+        remote server that collects or stores your personal data.
+      </p>
+    </section>
+
+    <section>
+      <h2>Permissions &amp; How They Are Used</h2>
+      <ul>
+        <li>
+          <strong>Location (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, <code>FOREGROUND_SERVICE_LOCATION</code>):</strong>
+          Used on-device to detect when you leave a saved place, to read the name of your
+          currently connected Wi-Fi network (required by Android), and to record the last-seen
+          location on your device when a saved Bluetooth item disconnects. While background
+          leaving checks are enabled, a persistent notification is shown.
+        </li>
+        <li>
+          <strong>Bluetooth (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong>
+          Used to scan for nearby Bluetooth devices and detect when your saved Bluetooth items
+          disconnect so you can see where they were last seen.
+        </li>
+        <li>
+          <strong>Notifications &amp; Exact Alarms (<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code>):</strong>
+          Used to send leaving-check alerts and scheduled reminders on time, and to restore
+          scheduled reminders after your device restarts.
+        </li>
+        <li>
+          <strong>Wi-Fi &amp; Network State (<code>ACCESS_WIFI_STATE</code>, <code>ACCESS_NETWORK_STATE</code>, <code>INTERNET</code>):</strong>
+          Used to detect when you join or leave a saved Wi-Fi network for leaving checks, and
+          to open external links (such as map links) when you tap them.
+        </li>
+        <li>
+          <strong>Camera &amp; Photos (optional):</strong>
+          Used only when you explicitly choose to take or select a photo for a spot. Photos
+          remain stored locally on your device.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Data Sharing &amp; Third Parties</h2>
+      <p>
+        Hathvagu does not transmit your location, checklists, reminders, or Bluetooth data to
+        external analytics or advertising SDKs. If you tap an external map link inside the App,
+        it opens in your device's browser or maps app, which is governed by that app's own
+        privacy policy.
+      </p>
+    </section>
+
+    <section>
+      <h2>Data Retention &amp; Deletion</h2>
+      <p>
+        Because your data is stored locally on your device, you can delete individual items
+        inside the App at any time, or remove all App data by clearing the App's storage in
+        Android Settings or uninstalling Hathvagu.
+      </p>
+    </section>
+
+    <section>
+      <h2>Children's Privacy</h2>
+      <p>
+        Hathvagu does not knowingly collect personal information from children under 13.
+      </p>
+    </section>
+
+    <section>
+      <h2>Contact Us</h2>
+      <p>
+        If you have questions about this Privacy Policy, please contact us at:
+        <a href="mailto:shubhangihingu@gmail.com"><strong>shubhangihingu@gmail.com</strong></a>
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 Hathvagu (<code>com.pocketcheck.hathvagu</code>)
+    </footer>
+  </main>
+</body>
+</html>
