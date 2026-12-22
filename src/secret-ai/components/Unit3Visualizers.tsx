@@ -1,67 +1,179 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { StepForward, RotateCcw, Grid3X3, Sparkles } from 'lucide-react';
+import { StepForward, RotateCcw, Grid3X3, Sparkles, Play, Pause } from 'lucide-react';
 
-// 1. Cryptarithmetic Interactive Explorer (All 4 Exam Puzzles)
-const PUZZLES = [
+// 1. Animated Column-by-Column Cryptarithmetic Explorer (All 4 Exam Puzzles)
+interface CryptStep {
+  activeCol: number | null; // 0-based index from left
+  carries: number[]; // carry into each column
+  known: Record<string, number>;
+  explain: string;
+}
+
+interface CryptPuzzle {
+  name: string;
+  top: string[];
+  mid: string[];
+  bot: string[];
+  letters: string[];
+  steps: CryptStep[];
+}
+
+const PUZZLES: CryptPuzzle[] = [
   {
     name: 'DONALD + GERALD = ROBERT',
-    top: 'DONALD',
-    mid: 'GERALD',
-    bot: 'ROBERT',
-    topNum: '526485',
-    midNum: '197485',
-    botNum: '723970',
+    top: ['D', 'O', 'N', 'A', 'L', 'D'],
+    mid: ['G', 'E', 'R', 'A', 'L', 'D'],
+    bot: ['R', 'O', 'B', 'E', 'R', 'T'],
+    letters: ['D', 'T', 'E', 'A', 'L', 'R', 'N', 'B', 'O', 'G'],
     steps: [
-      'Column 1 (D+D=T): Try D=5 → 5+5=10 → T=0, carry C1=1.',
-      'Column 5 (O+E=O): With carry C4=1 → O+E+1 = O+10 → E=9!',
-      'Column 2 (L+L+1=R): R must be odd; remaining digits give L=8, R=7.',
-      'Column 3 & 4: A+A+1=E(9) → A=4; N+R(7)+1=B+10 → N=6, B=3; G=1, O=2.',
+      {
+        activeCol: null,
+        carries: [0, 0, 0, 0, 0, 0],
+        known: {},
+        explain: 'Goal: Replace each letter with a unique digit (0–9). We start from the rightmost column!',
+      },
+      {
+        activeCol: 5,
+        carries: [0, 0, 0, 0, 1, 0],
+        known: { D: 5, T: 0 },
+        explain: 'Rightmost column (D + D = T): With D = 5, 5 + 5 = 10 → T = 0 and carry +1 goes left!',
+      },
+      {
+        activeCol: 1,
+        carries: [1, 1, 0, 0, 1, 0],
+        known: { D: 5, T: 0, E: 9 },
+        explain: '2nd column (O + E + 1 = O + 10): For O to stay O, E must be 9 (with carry +1)!',
+      },
+      {
+        activeCol: 3,
+        carries: [1, 1, 0, 1, 1, 0],
+        known: { D: 5, T: 0, E: 9, A: 4, L: 8, R: 7 },
+        explain: 'A + A + 1 = 9 → A = 4! And L + L + 1 = R (odd) → L = 8, R = 7 (carry +1).',
+      },
+      {
+        activeCol: 2,
+        carries: [1, 1, 0, 1, 1, 0],
+        known: { D: 5, T: 0, E: 9, A: 4, L: 8, R: 7, N: 6, B: 3, O: 2, G: 1 },
+        explain: 'N + 7 = 10 + B → N = 6, B = 3. Leftmost 5 + G + 1 = 7 → G = 1, O = 2. Done: 526485 + 197485 = 723970!',
+      },
     ],
   },
   {
     name: 'CROSS + ROADS = DANGER',
-    top: ' CROSS',
-    mid: ' ROADS',
-    bot: 'DANGER',
-    topNum: ' 96233',
-    midNum: ' 62513',
-    botNum: '158746',
+    top: [' ', 'C', 'R', 'O', 'S', 'S'],
+    mid: [' ', 'R', 'O', 'A', 'D', 'S'],
+    bot: ['D', 'A', 'N', 'G', 'E', 'R'],
+    letters: ['D', 'S', 'R', 'E', 'O', 'A', 'G', 'N', 'C'],
     steps: [
-      '6-digit sum from 5-digit addends → Leading carry D = 1!',
-      'Column 1 (S+S=R): Try S=3 → R=6 (no carry).',
-      'Column 2 (S+D=E): 3 + 1 = 4 → E = 4.',
-      'Remaining columns: O=2, A=5, N=8, G=7, C=9 → 96233 + 62513 = 158746.',
+      {
+        activeCol: null,
+        carries: [0, 0, 0, 0, 0, 0],
+        known: {},
+        explain: '5-digit + 5-digit = 6-digit number! Watch how the extra digit immediately gives us D.',
+      },
+      {
+        activeCol: 0,
+        carries: [1, 0, 0, 0, 0, 0],
+        known: { D: 1 },
+        explain: 'Extra leftmost digit D comes from carry-out of C + R → D MUST be 1!',
+      },
+      {
+        activeCol: 5,
+        carries: [1, 0, 0, 0, 0, 0],
+        known: { D: 1, S: 3, R: 6, E: 4 },
+        explain: 'Units (S + S = R) & Tens (S + 1 = E): Trying S = 3 gives R = 6 and E = 4!',
+      },
+      {
+        activeCol: 3,
+        carries: [1, 0, 0, 0, 0, 0],
+        known: { D: 1, S: 3, R: 6, E: 4, O: 2, A: 5, G: 7, N: 8 },
+        explain: 'O + A = G and 6 + O = N: Choosing O = 2, A = 5 gives G = 7 and N = 8.',
+      },
+      {
+        activeCol: 1,
+        carries: [1, 0, 0, 0, 0, 0],
+        known: { D: 1, S: 3, R: 6, E: 4, O: 2, A: 5, G: 7, N: 8, C: 9 },
+        explain: 'Left column C + 6 = 15 → C = 9! Verified: 96233 + 62513 = 158746.',
+      },
     ],
   },
   {
     name: 'BASE + BALL = GAMES',
-    top: ' BASE',
-    mid: ' BALL',
-    bot: 'GAMES',
-    topNum: ' 7483',
-    midNum: ' 7455',
-    botNum: '14938',
+    top: [' ', 'B', 'A', 'S', 'E'],
+    mid: [' ', 'B', 'A', 'L', 'L'],
+    bot: ['G', 'A', 'M', 'E', 'S'],
+    letters: ['G', 'B', 'A', 'L', 'E', 'S', 'M'],
     steps: [
-      '5-digit sum from 4-digit addends → Leading carry G = 1!',
-      'B+B+carry = 10+A → Try B=7, A=4 (7+7+0=14).',
-      'E+L = S and S+L = E+10 → L=5, E=3, S=8.',
-      'Check: 7483 + 7455 = 14938 (M=9).',
+      {
+        activeCol: null,
+        carries: [0, 0, 0, 0, 0],
+        known: {},
+        explain: '4-digit + 4-digit = 5-digit sum. Let’s unlock each letter column-by-column!',
+      },
+      {
+        activeCol: 0,
+        carries: [1, 0, 0, 0, 0],
+        known: { G: 1 },
+        explain: '5th digit G is a carry-out from B + B → G MUST be 1!',
+      },
+      {
+        activeCol: 1,
+        carries: [1, 0, 0, 0, 0],
+        known: { G: 1, B: 7, A: 4 },
+        explain: 'B + B = 10 + A: Choosing B = 7 gives 7 + 7 = 14 → A = 4!',
+      },
+      {
+        activeCol: 3,
+        carries: [1, 0, 1, 0, 0],
+        known: { G: 1, B: 7, A: 4, L: 5, E: 3, S: 8 },
+        explain: 'E + L = S and S + L = 10 + E → 2L = 10 → L = 5! Then E = 3, S = 8 (carry +1).',
+      },
+      {
+        activeCol: 2,
+        carries: [1, 0, 1, 0, 0],
+        known: { G: 1, B: 7, A: 4, L: 5, E: 3, S: 8, M: 9 },
+        explain: 'Hundreds column: A(4) + A(4) + carry(1) = 9 → M = 9! Verified: 7483 + 7455 = 14938.',
+      },
     ],
   },
   {
     name: 'EAT + THAT = APPLE',
-    top: '  EAT',
-    mid: ' THAT',
-    bot: 'APPLE',
-    topNum: '  819',
-    midNum: ' 9219',
-    botNum: '10038',
+    top: [' ', ' ', 'E', 'A', 'T'],
+    mid: [' ', 'T', 'H', 'A', 'T'],
+    bot: ['A', 'P', 'P', 'L', 'E'],
+    letters: ['T', 'A', 'P', 'E', 'L', 'H'],
     steps: [
-      '4-digit + 3-digit = 5-digit → T=9, A=1, P=0 immediately!',
-      'Column 1 (T+T=E): 9+9=18 → E=8, carry C1=1.',
-      'Column 2 (A+A+1=L): 1+1+1=3 → L=3.',
-      'Column 3 (E+H=P): 8+H=10 → H=2. Check: 819 + 9219 = 10038.',
+      {
+        activeCol: null,
+        carries: [0, 0, 0, 0, 0],
+        known: {},
+        explain: '3-digit + 4-digit = 5-digit! Look at the leftmost digits A and P.',
+      },
+      {
+        activeCol: 1,
+        carries: [1, 1, 0, 0, 0],
+        known: { T: 9, A: 1, P: 0 },
+        explain: 'Only 9 + carry(1) = 10 can jump from 4 digits to 5 digits → T = 9, A = 1, P = 0!',
+      },
+      {
+        activeCol: 4,
+        carries: [1, 1, 0, 1, 0],
+        known: { T: 9, A: 1, P: 0, E: 8 },
+        explain: 'Units column: T(9) + T(9) = 18 → E = 8 with carry +1!',
+      },
+      {
+        activeCol: 3,
+        carries: [1, 1, 0, 1, 0],
+        known: { T: 9, A: 1, P: 0, E: 8, L: 3 },
+        explain: 'Tens column: A(1) + A(1) + carry(1) = 3 → L = 3!',
+      },
+      {
+        activeCol: 2,
+        carries: [1, 1, 0, 1, 0],
+        known: { T: 9, A: 1, P: 0, E: 8, L: 3, H: 2 },
+        explain: 'Hundreds column: E(8) + H = 10 (P=0, carry 1) → H = 2! Verified: 819 + 9219 = 10038.',
+      },
     ],
   },
 ];
@@ -69,7 +181,53 @@ const PUZZLES = [
 export function CryptarithmeticVisualizer() {
   const [pIdx, setPIdx] = useState(0);
   const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(false);
+
   const p = PUZZLES[pIdx];
+  const curr = p.steps[Math.min(step, p.steps.length - 1)];
+
+  useEffect(() => {
+    if (!playing) return;
+    const t = setInterval(() => {
+      setStep((s) => {
+        if (s >= p.steps.length - 1) {
+          setPlaying(false);
+          return s;
+        }
+        return s + 1;
+      });
+    }, 1500);
+    return () => clearInterval(t);
+  }, [playing, p.steps.length]);
+
+  const renderCell = (ch: string, colIdx: number, isBot = false) => {
+    if (ch === ' ') return <div className="h-11 w-10 sm:w-11" />;
+    const val = curr.known[ch];
+    const isSolved = val !== undefined;
+    const isActive = curr.activeCol === colIdx;
+
+    return (
+      <motion.div
+        key={`${ch}-${isSolved ? val : 'u'}`}
+        initial={{ scale: isSolved ? 0.85 : 1 }}
+        animate={{ scale: 1 }}
+        className={`flex h-11 w-10 flex-col items-center justify-center rounded-lg border text-xs font-mono transition sm:w-11 ${
+          isActive
+            ? 'border-indigo-500 bg-indigo-50 ring-2 ring-indigo-300'
+            : isSolved
+              ? isBot
+                ? 'border-emerald-400 bg-emerald-50 text-emerald-900'
+                : 'border-emerald-300 bg-white text-emerald-800'
+              : 'border-stone-200 bg-white text-stone-700'
+        }`}
+      >
+        <span className="text-[10px] font-semibold text-stone-400">{ch}</span>
+        <span className={`text-sm font-bold ${isSolved ? 'text-indigo-700' : 'text-stone-400'}`}>
+          {isSolved ? val : '?'}
+        </span>
+      </motion.div>
+    );
+  };
 
   return (
     <div className="space-y-4">
@@ -78,6 +236,7 @@ export function CryptarithmeticVisualizer() {
           <button
             key={pz.name}
             onClick={() => {
+              setPlaying(false);
               setPIdx(i);
               setStep(0);
             }}
@@ -92,53 +251,118 @@ export function CryptarithmeticVisualizer() {
         ))}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border border-stone-200 bg-stone-50/70 p-4 font-mono text-sm">
-          <div className="text-[11px] font-sans font-bold uppercase text-stone-500 mb-2">
-            {step >= p.steps.length ? 'Solved Numeric Sum' : 'Letter Puzzle'}
-          </div>
-          <div className="inline-block rounded-lg bg-white p-4 border border-stone-200 text-right tracking-widest">
-            <div>{step >= p.steps.length ? p.topNum : p.top}</div>
-            <div>+ {step >= p.steps.length ? p.midNum : p.mid}</div>
-            <div className="border-t-2 border-stone-800 pt-1 font-bold text-indigo-700">
-              {step >= p.steps.length ? p.botNum : p.bot}
-            </div>
-          </div>
+      {/* Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-2">
+          <button
+            onClick={() => {
+              if (step >= p.steps.length - 1) setStep(0);
+              setPlaying((v) => !v);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+          >
+            {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+            {playing ? 'Pause' : 'Play Animation'}
+          </button>
+          <button
+            onClick={() => {
+              setPlaying(false);
+              setStep((s) => Math.min(p.steps.length - 1, s + 1));
+            }}
+            disabled={step >= p.steps.length - 1}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-40"
+          >
+            <StepForward className="h-3.5 w-3.5" />
+            Next Step
+          </button>
+          <button
+            onClick={() => {
+              setPlaying(false);
+              setStep(0);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs text-stone-700 hover:bg-stone-50"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Reset
+          </button>
         </div>
+        <span className="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-700">
+          Step {step} / {p.steps.length - 1}
+        </span>
+      </div>
 
-        <div className="flex flex-col justify-between space-y-3 rounded-xl border border-stone-200 bg-white p-4">
-          <div className="space-y-1.5">
-            {p.steps.map((s, idx) => (
-              <div
-                key={idx}
-                className={`rounded-md px-2.5 py-1.5 text-xs transition ${
-                  idx < step
-                    ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
-                    : idx === step
-                      ? 'bg-indigo-50 text-indigo-950 border border-indigo-200 font-semibold'
-                      : 'bg-stone-50 text-stone-400'
-                }`}
-              >
-                {idx + 1}. {s}
+      {/* Columnar Grid + Live Letter Mapping */}
+      <div className="grid gap-4 rounded-xl border border-stone-200 bg-stone-50/70 p-4 lg:grid-cols-12">
+        <div className="flex flex-col items-center justify-center rounded-xl border border-stone-200 bg-white p-4 lg:col-span-7">
+          {/* Carry Row */}
+          <div className="mb-1 flex items-center gap-1.5 pl-6">
+            {curr.carries.map((c, idx) => (
+              <div key={idx} className="flex h-5 w-10 items-center justify-center sm:w-11">
+                {c > 0 && (
+                  <motion.span
+                    initial={{ y: 4, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-800"
+                  >
+                    +{c}
+                  </motion.span>
+                )}
               </div>
             ))}
           </div>
-          <div className="flex gap-2">
-            <button
-              onClick={() => setStep((s) => Math.min(p.steps.length, s + 1))}
-              disabled={step >= p.steps.length}
-              className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-40"
-            >
-              <StepForward className="h-3.5 w-3.5" />
-              {step >= p.steps.length ? 'Solved!' : 'Next Deduction'}
-            </button>
-            <button
-              onClick={() => setStep(0)}
-              className="inline-flex items-center gap-1 rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs text-stone-700"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Reset
-            </button>
+
+          {/* Top Word */}
+          <div className="flex items-center gap-1.5 pl-6">
+            {p.top.map((ch, idx) => (
+              <div key={idx}>{renderCell(ch, idx)}</div>
+            ))}
+          </div>
+
+          {/* Middle Word */}
+          <div className="mt-1.5 flex items-center gap-1.5">
+            <span className="w-4 text-center font-mono text-base font-bold text-stone-500">+</span>
+            {p.mid.map((ch, idx) => (
+              <div key={idx}>{renderCell(ch, idx)}</div>
+            ))}
+          </div>
+
+          {/* Sum Line */}
+          <div className="mt-2 w-full max-w-[320px] border-t-2 border-stone-800 pt-2 flex items-center justify-center gap-1.5 pl-6">
+            {p.bot.map((ch, idx) => (
+              <div key={idx}>{renderCell(ch, idx, true)}</div>
+            ))}
+          </div>
+        </div>
+
+        {/* Live Mapping Chips + Explanation */}
+        <div className="flex flex-col justify-between space-y-3 lg:col-span-5">
+          <div>
+            <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-stone-500">
+              Discovered Digits
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {p.letters.map((lt) => {
+                const val = curr.known[lt];
+                const solved = val !== undefined;
+                return (
+                  <span
+                    key={lt}
+                    className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-bold transition ${
+                      solved
+                        ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+                        : 'border-stone-200 bg-white text-stone-400'
+                    }`}
+                  >
+                    {lt}={solved ? val : '?'}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 text-xs leading-relaxed text-indigo-950">
+            <span className="font-bold">Why? </span>
+            {curr.explain}
           </div>
         </div>
       </div>
