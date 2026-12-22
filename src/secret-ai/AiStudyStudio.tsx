@@ -287,15 +287,65 @@ export default function App() {
                   </button>
                 </div>
 
-                <div className="space-y-2.5">
-                  {activeTopic.examWriteup.map((para, idx) => (
-                    <div
-                      key={idx}
-                      className="whitespace-pre-line rounded-xl border border-stone-100 bg-[#FAF9F5] px-4 py-3 text-xs leading-relaxed text-stone-800 sm:text-[13px]"
-                    >
-                      {para}
-                    </div>
-                  ))}
+                <div className="space-y-3">
+                  {activeTopic.examWriteup.map((para, idx) => {
+                    const lines = para.split('\n').filter((l) => l.trim().length > 0);
+                    const isTable =
+                      lines.length >= 2 && lines.every((l) => l.includes(' | '));
+                    if (isTable) {
+                      const rows = lines.map((l) =>
+                        l.split(' | ').map((cell) => cell.trim())
+                      );
+                      const [header, ...body] = rows;
+                      return (
+                        <div
+                          key={idx}
+                          className="overflow-x-auto rounded-xl border border-stone-200 bg-white shadow-xs"
+                        >
+                          <table className="w-full border-collapse text-left text-xs sm:text-[13px]">
+                            <thead className="bg-indigo-50 text-indigo-950 border-b border-indigo-200">
+                              <tr>
+                                {header.map((h, ci) => (
+                                  <th key={ci} className="px-3.5 py-2.5 font-bold">
+                                    {h}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-stone-200">
+                              {body.map((row, ri) => (
+                                <tr
+                                  key={ri}
+                                  className={ri % 2 === 1 ? 'bg-stone-50/60' : 'bg-white'}
+                                >
+                                  {row.map((cell, ci) => (
+                                    <td
+                                      key={ci}
+                                      className={`px-3.5 py-2.5 align-top leading-relaxed ${
+                                        ci === 0
+                                          ? 'font-semibold text-stone-900'
+                                          : 'text-stone-700'
+                                      }`}
+                                    >
+                                      {cell}
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      );
+                    }
+                    return (
+                      <div
+                        key={idx}
+                        className="whitespace-pre-line rounded-xl border border-stone-100 bg-[#FAF9F5] px-4 py-3 text-xs leading-relaxed text-stone-800 sm:text-[13px]"
+                      >
+                        {para}
+                      </div>
+                    );
+                  })}
                 </div>
               </section>
 
