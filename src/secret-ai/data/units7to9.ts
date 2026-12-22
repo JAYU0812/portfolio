@@ -399,6 +399,30 @@ export const UNIT_7: UnitMeta = {
       examTip: 'Give the Travel / ABSTRIPS example.',
       visualizerKey: 'u7-nonlinear',
     },
+    {
+      id: 'u7-q20',
+      number: 20,
+      shortTitle: 'TWEAK Constraint Posting & Reactive Systems',
+      question: 'Explain Nonlinear Planning using Constraint Posting (TWEAK) and Reactive Systems (College Syllabus Unit 7).',
+      tags: ['Syllabus', 'TWEAK', 'Reactive Systems'],
+      simpleMeaning:
+        'TWEAK builds a flexible plan using 5 smart rules (Step Addition, Promotion, Declobbering, Simple Establishment, Separation) so steps don’t ruin each other. Reactive Systems skip long planning and react instantly to sensors.',
+      keyPoints: [
+        { label: 'Step Addition', text: 'Insert new operators to satisfy unachieved preconditions.' },
+        { label: 'Promotion & Declobbering', text: 'Add ordering constraints (<) or insert a restoring step between conflicting steps.' },
+        { label: 'Reactive Systems', text: 'Direct Sense → Action mapping for dynamic real-time worlds.' },
+      ],
+      examWriteup: [
+        '1. Constraint Posting (TWEAK) Heuristics (Rich & Knight):',
+        '• Step Addition: Introduce new operators whose post-conditions achieve unsatisfied preconditions.',
+        '• Promotion: Constrain one step to come before another (e.g., PICKUP(B) < STACK(A,B)) so preconditions stay intact.',
+        '• Declobbering: Insert a step S2 between S1 and S3 when S1 clobbers (deletes) a precondition needed by S3.',
+        '• Simple Establishment & Separation: Bind variables (x = C) to match state facts, or force variables unequal (x ≠ y).',
+        '2. Reactive Systems: Unlike classical planners that assume a static world, reactive systems (e.g., Brooks’ Subsumption Architecture) react immediately to real-time sensor inputs without building a full long-term plan.',
+      ],
+      examTip: 'Name all 5 TWEAK heuristics clearly—they come directly from your college notes (Ch. 8).',
+      visualizerKey: 'u7-tweak',
+    },
   ],
 };
 
@@ -724,6 +748,29 @@ export const UNIT_8: UnitMeta = {
 ],
       examTip: 'Use either the Hidden Coin Flip / Crowd Height or Medical Disease-Symptom example.',
       visualizerKey: 'u8-gendisc',
+    },
+    {
+      id: 'u8-q17',
+      number: 17,
+      shortTitle: 'Complete Data & EM Algorithm',
+      question: 'Explain Learning with Complete Data vs Learning with Hidden Variables (EM Algorithm) (College Syllabus Unit 8).',
+      tags: ['Syllabus', 'EM Algorithm', 'Complete Data'],
+      simpleMeaning:
+        'When every column in your dataset is filled in (Complete Data), you just count frequencies or use Maximum Likelihood. When a column is missing/hidden, the EM Algorithm alternates between guessing the missing values (E-step) and updating the model (M-step)!',
+      keyPoints: [
+        { label: 'Complete Data', text: 'All variables observed → closed-form Maximum Likelihood (MLE) / Naive Bayes.' },
+        { label: 'E-Step (Expectation)', text: 'Compute expected probabilities of hidden variables using current parameters.' },
+        { label: 'M-Step (Maximization)', text: 'Update parameters to maximize expected log-likelihood.' },
+      ],
+      examWriteup: [
+        '1. Learning with Complete Data: Every training example has values for all variables. Parameters (like mean, variance, or conditional probabilities in Bayes Nets / Naive Bayes) are estimated directly in one step using Maximum Likelihood Estimation (MLE) by counting frequencies.',
+        '2. Learning with Hidden Variables (EM Algorithm): When some variables are unobserved (e.g., cluster membership in a Gaussian Mixture Model), direct counting fails. Expectation-Maximization (EM) solves this iteratively:',
+        '• Step 0 (Initialize): Pick initial parameter guesses θ.',
+        '• E-Step (Expectation): Using current θ, compute soft expected values/probabilities for the hidden variables.',
+        '• M-Step (Maximization): Treat those soft probabilities as weights and re-estimate θ to maximize likelihood. Repeat until convergence.',
+      ],
+      examTip: 'Write the 2-step E-Step ↔ M-Step loop clearly.',
+      visualizerKey: 'u8-em',
     },
   ],
 };

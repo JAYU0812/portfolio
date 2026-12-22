@@ -346,6 +346,28 @@ export const UNIT_5: UnitMeta = {
       examTip: 'Use concrete examples for each of the 5 issues.',
       visualizerKey: 'u5-krissues',
     },
+    {
+      id: 'u5-q11',
+      number: 11,
+      shortTitle: 'Dempster-Shafer Theory & Fuzzy Logic',
+      question: 'Explain Dempster-Shafer Theory and Fuzzy Logic (College Syllabus Unit 5).',
+      tags: ['Syllabus', 'Dempster-Shafer', 'Fuzzy Logic'],
+      simpleMeaning:
+        'Fuzzy Logic replaces strict True/False (1 or 0) with smooth degrees like 0.7 Warm. Dempster-Shafer Theory tracks an uncertainty interval [Belief, Plausibility] so AI can say "I don’t know yet" instead of guessing a single probability.',
+      keyPoints: [
+        { label: 'Fuzzy Membership μ', text: 'Maps values to [0, 1] (e.g., 24°C is 0.8 Warm and 0.2 Hot).' },
+        { label: 'Dempster-Shafer', text: 'Uses [Bel(A), Pl(A)] where Pl(A) − Bel(A) = Ignorance.' },
+        { label: 'Rule of Combination', text: 'Combines belief masses m1 and m2 from independent sources.' },
+      ],
+      examWriteup: [
+        '1. Fuzzy Logic (Lotfi Zadeh): Classical logic is crisp (True=1, False=0). Fuzzy logic handles vague real-world terms ("Warm", "Tall", "Fast") using a membership function μ(x) ∈ [0, 1].',
+        '2. Fuzzy System Steps: Fuzzification (crisp input → fuzzy sets) → Fuzzy IF-THEN Rules → Defuzzification (back to crisp output, e.g., AC fan speed).',
+        '3. Dempster-Shafer Theory (DST): Generalizes Bayes’ Theorem by assigning probability mass m(A) to sets of hypotheses rather than singletons, producing an interval [Belief(A), Plausibility(A)].',
+        '4. Belief vs Plausibility: Bel(A) = minimum direct support for A; Pl(A) = maximum possible support (1 − Bel(¬A)); Ignorance = Pl(A) − Bel(A). Independent evidence is merged via Dempster’s Rule of Combination.',
+      ],
+      examTip: 'Draw a Cold/Warm/Hot triangle graph for Fuzzy Logic and the [Bel, Pl] interval bar for Dempster-Shafer.',
+      visualizerKey: 'u5-fuzzy',
+    },
   ],
 };
 
@@ -625,6 +647,28 @@ export const UNIT_6: UnitMeta = {
 ],
       examTip: 'Mention the complexity improvement from O(b^d) to O(b^(d/2)) in best move ordering.',
       visualizerKey: 'u1-alphabeta',
+    },
+    {
+      id: 'u6-q12',
+      number: 12,
+      shortTitle: 'Iterative Deepening & Minimax Refinements',
+      question: 'Explain Iterative Deepening and Refinements in Game Playing (College Syllabus Unit 6).',
+      tags: ['Syllabus', 'Iterative Deepening', 'Horizon Effect'],
+      simpleMeaning:
+        'Iterative Deepening searches depth 1, then 2, then 3 so if the chess clock runs out, the AI already has a solid move ready! Refinements like Quiescence Search stop the AI from quitting right in the middle of a piece capture.',
+      keyPoints: [
+        { label: 'Iterative Deepening', text: 'Run Alpha-Beta at depth 1, 2, 3... using prior best moves to order nodes.' },
+        { label: 'Quiescence Search', text: 'Keep searching past cutoff on noisy/capture moves to avoid the Horizon Effect.' },
+        { label: 'Book Moves & Secondary Search', text: 'Pre-stored opening/endgame tables + deeper check on chosen move.' },
+      ],
+      examWriteup: [
+        '1. Iterative Deepening (Anytime Search): Instead of guessing a fixed depth d, run Alpha-Beta at depth 1, then 2, then 3, until time expires. Bonus: move ordering from depth d−1 makes Alpha-Beta prune much faster at depth d.',
+        '2. Waiting for Quiescence (Horizon Effect): Stopping at a fixed depth during a capture exchange gives a false score. Quiescence search continues expanding capture/check moves until the board is "quiet".',
+        '3. Secondary Search: After choosing the best move, search that specific line a couple of plies deeper to double-check for hidden traps.',
+        '4. Book Moves: Store precomputed grandmaster opening and endgame moves in a lookup table to save search time.',
+      ],
+      examTip: 'Always define the "Horizon Effect" and how Quiescence Search fixes it.',
+      visualizerKey: 'u6-refinements',
     },
   ],
 };

@@ -55,6 +55,12 @@ import {
   TspVisualizer,
   PrologTermsVisualizer,
 } from './Unit9Visualizers';
+import {
+  FuzzyDempsterVisualizer,
+  IterativeDeepeningRefinementsVisualizer,
+  TweakReactiveVisualizer,
+  EmAlgorithmVisualizer,
+} from './SyllabusVisualizers';
 
 export function TopicVisualizer({ visualizerKey }: { visualizerKey: string }) {
   switch (visualizerKey) {
@@ -115,11 +121,15 @@ export function TopicVisualizer({ visualizerKey }: { visualizerKey: string }) {
       return <HillClimbingVisualizer />;
     case 'u5-krissues':
       return <KRIssuesVisualizer />;
+    case 'u5-fuzzy':
+      return <FuzzyDempsterVisualizer />;
     // Unit 6
     case 'u6-arena':
       return <GameArenaVisualizer />;
     case 'u6-gametree':
       return <GameTreeUtilityVisualizer />;
+    case 'u6-refinements':
+      return <IterativeDeepeningRefinementsVisualizer />;
     // Unit 7
     case 'u7-blocksworld':
       return <BlocksWorldVisualizer />;
@@ -127,6 +137,8 @@ export function TopicVisualizer({ visualizerKey }: { visualizerKey: string }) {
       return <PlanningArchitectureVisualizer />;
     case 'u7-nonlinear':
       return <NonlinearHierarchicalVisualizer />;
+    case 'u7-tweak':
+      return <TweakReactiveVisualizer />;
     // Unit 8
     case 'u8-framework':
       return <StatisticalFrameworkVisualizer />;
@@ -136,6 +148,8 @@ export function TopicVisualizer({ visualizerKey }: { visualizerKey: string }) {
       return <LossHypothesisVisualizer />;
     case 'u8-gendisc':
       return <GenDiscHiddenVisualizer />;
+    case 'u8-em':
+      return <EmAlgorithmVisualizer />;
     // Unit 9
     case 'u9-query':
       return <PrologQueryVisualizer />;
