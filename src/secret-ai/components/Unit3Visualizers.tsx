@@ -52,10 +52,49 @@ const PUZZLES: CryptPuzzle[] = [
         explain: 'A + A + 1 = 9 → A = 4! And L + L + 1 = R (odd) → L = 8, R = 7 (carry +1).',
       },
       {
-        activeCol: 2,
+        activeCol: 1,
         carries: [1, 1, 0, 1, 1, 0],
         known: { D: 5, T: 0, E: 9, A: 4, L: 8, R: 7, N: 6, B: 3, O: 2, G: 1 },
         explain: 'N + 7 = 10 + B → N = 6, B = 3. Leftmost 5 + G + 1 = 7 → G = 1, O = 2. Done: 526485 + 197485 = 723970!',
+      },
+    ],
+  },
+  {
+    name: 'SEND + MORE = MONEY (Handwritten)',
+    top: [' ', 'S', 'E', 'N', 'D'],
+    mid: [' ', 'M', 'O', 'R', 'E'],
+    bot: ['M', 'O', 'N', 'E', 'Y'],
+    letters: ['M', 'O', 'S', 'E', 'N', 'R', 'D', 'Y'],
+    steps: [
+      {
+        activeCol: null,
+        carries: [0, 0, 0, 0, 0],
+        known: {},
+        explain: 'Classic handwritten example! Notice 4-digit + 4-digit = 5-digit MONEY.',
+      },
+      {
+        activeCol: 0,
+        carries: [1, 0, 0, 0, 0],
+        known: { M: 1 },
+        explain: 'C4 = 1 carry-out from S + M → M MUST be 1!',
+      },
+      {
+        activeCol: 1,
+        carries: [1, 0, 0, 0, 0],
+        known: { M: 1, O: 0, S: 9 },
+        explain: 'C3 + S + 1 = O (+10): S must be 8 or 9; since M=1 is taken, S=9 and O=0 (C3=0)!',
+      },
+      {
+        activeCol: 2,
+        carries: [1, 0, 1, 0, 0],
+        known: { M: 1, O: 0, S: 9, E: 5, N: 6, R: 8 },
+        explain: 'E + 0 = N (needs C2=1) → N = E + 1. Then N + R = E + 10 → R = 8 (with C1=1), E = 5, N = 6!',
+      },
+      {
+        activeCol: 4,
+        carries: [1, 0, 1, 1, 0],
+        known: { M: 1, O: 0, S: 9, E: 5, N: 6, R: 8, D: 7, Y: 2 },
+        explain: 'Units D + E(5) = 10 + Y (C1=1) → D = 7, Y = 2! Verified: 9567 + 1085 = 10652.',
       },
     ],
   },
@@ -294,21 +333,26 @@ export function CryptarithmeticVisualizer() {
       {/* Columnar Grid + Live Letter Mapping */}
       <div className="grid gap-4 rounded-xl border border-stone-200 bg-stone-50/70 p-4 lg:grid-cols-12">
         <div className="flex flex-col items-center justify-center rounded-xl border border-stone-200 bg-white p-4 lg:col-span-7">
-          {/* Carry Row */}
+          {/* Carry Row (C5..C1 style from Handwritten Notes) */}
           <div className="mb-1 flex items-center gap-1.5 pl-6">
-            {curr.carries.map((c, idx) => (
-              <div key={idx} className="flex h-5 w-10 items-center justify-center sm:w-11">
-                {c > 0 && (
-                  <motion.span
-                    initial={{ y: 4, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-800"
-                  >
-                    +{c}
-                  </motion.span>
-                )}
-              </div>
-            ))}
+            {curr.carries.map((c, idx) => {
+              const carryName = `C${curr.carries.length - 1 - idx}`;
+              return (
+                <div key={idx} className="flex h-6 w-10 items-center justify-center sm:w-11">
+                  {c > 0 ? (
+                    <motion.span
+                      initial={{ y: 4, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-900"
+                    >
+                      {carryName}={c}
+                    </motion.span>
+                  ) : (
+                    <span className="font-mono text-[9px] text-stone-300">{carryName}</span>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
           {/* Top Word */}
