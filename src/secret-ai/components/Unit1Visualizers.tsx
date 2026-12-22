@@ -197,9 +197,9 @@ export function WaterJugVisualizer() {
   );
 }
 
-// 2. Plateau + Declarative vs Procedural
+// 2. Plateau + Declarative vs Procedural + A* Admissibility (Unit 1 Q2)
 export function PlateauKnowledgeVisualizer() {
-  const [tab, setTab] = useState<'plateau' | 'knowledge'>('plateau');
+  const [tab, setTab] = useState<'plateau' | 'knowledge' | 'admissible'>('plateau');
   const [jumped, setJumped] = useState(false);
 
   return (
@@ -225,9 +225,19 @@ export function PlateauKnowledgeVisualizer() {
         >
           2. Declarative vs Procedural
         </button>
+        <button
+          onClick={() => setTab('admissible')}
+          className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+            tab === 'admissible'
+              ? 'bg-emerald-600 text-white'
+              : 'border border-stone-300 bg-white text-stone-700'
+          }`}
+        >
+          3. A* Admissibility
+        </button>
       </div>
 
-      {tab === 'plateau' ? (
+      {tab === 'plateau' && (
         <div className="space-y-3 rounded-xl border border-stone-200 bg-stone-50/70 p-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-stone-700">
@@ -265,7 +275,8 @@ export function PlateauKnowledgeVisualizer() {
             />
           </svg>
         </div>
-      ) : (
+      )}
+      {tab === 'knowledge' && (
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 space-y-2">
             <div className="flex items-center gap-2 text-xs font-bold text-indigo-900">
@@ -291,6 +302,17 @@ export function PlateauKnowledgeVisualizer() {
               Encodes exact step-by-step instructions. Fast execution, harder to modify or inspect.
             </p>
           </div>
+        </div>
+      )}
+      {tab === 'admissible' && (
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-xs space-y-2">
+          <div className="font-bold text-emerald-950">
+            Admissibility Rule: h(n) ≤ h*(n) (Never Overestimate!)
+          </div>
+          <p className="text-stone-700">
+            An algorithm is <strong>admissible</strong> if it is guaranteed to find an optimal (lowest-cost) path whenever one exists.
+            A* is admissible when its heuristic <code>h(n)</code> never overestimates the true remaining cost <code>h*(n)</code> (e.g., straight-line distance ≤ actual road distance).
+          </p>
         </div>
       )}
     </div>

@@ -2,79 +2,139 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { StepForward, RotateCcw, Layers, CheckCircle2 } from 'lucide-react';
 
-// 1. AND-OR Graph Visualizer (Unit 2 Q1 / Unit 3 Q15)
+// 1. Unit 2 Q1: Non-Optimal Minimax + AND-OR Graph + Semantic Net (Sita-Hanuman)
 export function AndOrVisualizer() {
+  const [tab, setTab] = useState<'andor' | 'nonopt' | 'hanuman'>('andor');
   const [mode, setMode] = useState<'or' | 'and'>('and');
 
   return (
     <div className="space-y-4">
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button
-          onClick={() => setMode('and')}
+          onClick={() => setTab('andor')}
           className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-            mode === 'and'
-              ? 'bg-indigo-600 text-white'
-              : 'border border-stone-300 bg-white text-stone-700'
+            tab === 'andor' ? 'bg-indigo-600 text-white' : 'border border-stone-300 bg-white text-stone-700'
           }`}
         >
-          AND Branch (Must Solve BOTH)
+          1. AND-OR Graph
         </button>
         <button
-          onClick={() => setMode('or')}
+          onClick={() => setTab('nonopt')}
           className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-            mode === 'or'
-              ? 'bg-emerald-600 text-white'
-              : 'border border-stone-300 bg-white text-stone-700'
+            tab === 'nonopt' ? 'bg-rose-600 text-white' : 'border border-stone-300 bg-white text-stone-700'
           }`}
         >
-          OR Branch (Pick Cheapest 1)
+          2. Non-Optimal Opponent (Fig 10.1)
+        </button>
+        <button
+          onClick={() => setTab('hanuman')}
+          className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+            tab === 'hanuman' ? 'bg-emerald-600 text-white' : 'border border-stone-300 bg-white text-stone-700'
+          }`}
+        >
+          3. Semantic Net (Sita → Hanuman)
         </button>
       </div>
 
-      <div className="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
-        <svg viewBox="0 0 460 190" className="mx-auto w-full max-w-md">
-          <line x1="230" y1="35" x2="120" y2="125" stroke={mode === 'or' ? '#059669' : '#4f46e5'} strokeWidth="2.5" />
-          <line x1="230" y1="35" x2="340" y2="125" stroke={mode === 'and' ? '#4f46e5' : '#cbd5e1'} strokeWidth="2.5" />
-          {mode === 'and' && (
-            <path d="M 180 76 Q 230 96 280 76" fill="none" stroke="#4f46e5" strokeWidth="3" />
-          )}
+      {tab === 'andor' && (
+        <div className="space-y-3">
+          <div className="flex gap-2">
+            <button
+              onClick={() => setMode('and')}
+              className={`rounded-lg px-2.5 py-1 text-xs font-medium ${
+                mode === 'and' ? 'bg-indigo-600 text-white' : 'border border-stone-300 bg-white text-stone-700'
+              }`}
+            >
+              AND Branch (Solve BOTH)
+            </button>
+            <button
+              onClick={() => setMode('or')}
+              className={`rounded-lg px-2.5 py-1 text-xs font-medium ${
+                mode === 'or' ? 'bg-emerald-600 text-white' : 'border border-stone-300 bg-white text-stone-700'
+              }`}
+            >
+              OR Branch (Pick Cheapest 1)
+            </button>
+          </div>
+          <div className="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+            <svg viewBox="0 0 460 190" className="mx-auto w-full max-w-md">
+              <line x1="230" y1="35" x2="120" y2="125" stroke={mode === 'or' ? '#059669' : '#4f46e5'} strokeWidth="2.5" />
+              <line x1="230" y1="35" x2="340" y2="125" stroke={mode === 'and' ? '#4f46e5' : '#cbd5e1'} strokeWidth="2.5" />
+              {mode === 'and' && (
+                <path d="M 180 76 Q 230 96 280 76" fill="none" stroke="#4f46e5" strokeWidth="3" />
+              )}
+              <g transform="translate(230, 35)">
+                <rect x="-52" y="-18" width="104" height="36" rx="8" fill="#fff" stroke="#334155" strokeWidth="2" />
+                <text textAnchor="middle" dy="4" className="text-xs font-bold" fill="#0f172a">
+                  {mode === 'and' ? 'Goal (Cost = 9)' : 'Goal (Cost = 4)'}
+                </text>
+              </g>
+              <g transform="translate(120, 135)">
+                <rect x="-48" y="-18" width="96" height="36" rx="8" fill="#ecfdf5" stroke="#059669" strokeWidth="2" />
+                <text textAnchor="middle" dy="4" className="text-xs font-bold" fill="#065f46">
+                  Subgoal A (4)
+                </text>
+              </g>
+              <g transform="translate(340, 135)">
+                <rect
+                  x="-48"
+                  y="-18"
+                  width="96"
+                  height="36"
+                  rx="8"
+                  fill={mode === 'and' ? '#eef2ff' : '#f8fafc'}
+                  stroke={mode === 'and' ? '#4f46e5' : '#94a3b8'}
+                  strokeWidth="2"
+                />
+                <text textAnchor="middle" dy="4" className="text-xs font-bold" fill="#1e1b4b">
+                  Subgoal B (5)
+                </text>
+              </g>
+            </svg>
+            <p className="mt-2 text-center text-xs text-stone-700">
+              {mode === 'and'
+                ? 'Curved AND arc means BOTH Subgoal A and Subgoal B must be solved → Total Cost = 4 + 5 = 9.'
+                : 'No arc means OR choice → pick minimum branch min(4, 5) = 4.'}
+            </p>
+          </div>
+        </div>
+      )}
 
-          <g transform="translate(230, 35)">
-            <rect x="-52" y="-18" width="104" height="36" rx="8" fill="#fff" stroke="#334155" strokeWidth="2" />
-            <text textAnchor="middle" dy="4" className="text-xs font-bold" fill="#0f172a">
-              {mode === 'and' ? 'Goal (Cost = 9)' : 'Goal (Cost = 4)'}
-            </text>
-          </g>
+      {tab === 'nonopt' && (
+        <div className="rounded-xl border border-rose-200 bg-rose-50/50 p-4 text-xs space-y-2">
+          <div className="font-bold text-rose-950">College Notes Example (Fig. 10.1): Node B → E(9), F(-6), G(0)</div>
+          <p className="text-stone-700">
+            Minimax assumes MIN always picks the worst for us: <code>min(9, -6, 0) = -6</code>. So MAX avoids B.
+            <strong> Catch:</strong> If a beginner opponent blunders and picks <code>E = +9</code>, Minimax missed a huge +9 win!
+          </p>
+        </div>
+      )}
 
-          <g transform="translate(120, 135)">
-            <rect x="-48" y="-18" width="96" height="36" rx="8" fill="#ecfdf5" stroke="#059669" strokeWidth="2" />
-            <text textAnchor="middle" dy="4" className="text-xs font-bold" fill="#065f46">
-              Subgoal A (4)
-            </text>
-          </g>
-
-          <g transform="translate(340, 135)">
-            <rect
-              x="-48"
-              y="-18"
-              width="96"
-              height="36"
-              rx="8"
-              fill={mode === 'and' ? '#eef2ff' : '#f8fafc'}
-              stroke={mode === 'and' ? '#4f46e5' : '#94a3b8'}
-              strokeWidth="2"
-            />
-            <text textAnchor="middle" dy="4" className="text-xs font-bold" fill="#1e1b4b">
-              Subgoal B (5)
-            </text>
-          </g>
-        </svg>
-        <p className="mt-2 text-center text-xs text-stone-700">
-          {mode === 'and'
-            ? 'Curved AND arc means BOTH Subgoal A and Subgoal B must be solved → Total Cost = 4 + 5 = 9.'
-            : 'No arc means OR choice → pick minimum branch min(4, 5) = 4.'}
-        </p>
-      </div>
+      {tab === 'hanuman' && (
+        <div className="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+          <svg viewBox="0 0 460 150" className="mx-auto w-full max-w-md">
+            <defs>
+              <marker id="arr-sh" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L7,3 z" fill="#4f46e5" />
+              </marker>
+            </defs>
+            <line x1="230" y1="45" x2="90" y2="110" stroke="#4f46e5" strokeWidth="2" markerEnd="url(#arr-sh)" />
+            <line x1="230" y1="45" x2="230" y2="110" stroke="#059669" strokeWidth="2" markerEnd="url(#arr-sh)" />
+            <line x1="230" y1="45" x2="370" y2="110" stroke="#d97706" strokeWidth="2" markerEnd="url(#arr-sh)" />
+            <text x="145" y="72" className="text-[11px] font-bold" fill="#4f46e5">agent</text>
+            <text x="236" y="82" className="text-[11px] font-bold" fill="#059669">object</text>
+            <text x="310" y="72" className="text-[11px] font-bold" fill="#d97706">recipient</text>
+            <rect x="190" y="14" width="80" height="30" rx="8" fill="#eef2ff" stroke="#4f46e5" strokeWidth="2" />
+            <text x="230" y="33" textAnchor="middle" className="text-xs font-bold" fill="#1e1b4b">GAVE</text>
+            <rect x="45" y="112" width="80" height="28" rx="8" fill="#fff" stroke="#4f46e5" strokeWidth="2" />
+            <text x="85" y="130" textAnchor="middle" className="text-xs font-bold">Sita</text>
+            <rect x="175" y="112" width="110" height="28" rx="8" fill="#fff" stroke="#059669" strokeWidth="2" />
+            <text x="230" y="130" textAnchor="middle" className="text-xs font-bold">Pearl Garland</text>
+            <rect x="330" y="112" width="85" height="28" rx="8" fill="#fff" stroke="#d97706" strokeWidth="2" />
+            <text x="372" y="130" textAnchor="middle" className="text-xs font-bold">Hanuman</text>
+          </svg>
+        </div>
+      )}
     </div>
   );
 }

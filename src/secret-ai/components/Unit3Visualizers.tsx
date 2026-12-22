@@ -581,57 +581,92 @@ export function AStarPuzzleVisualizer() {
   );
 }
 
-// 4. John Likes Peanuts Proof Toggle (Resolution / Forward / Backward)
+// 4. John Likes Peanuts Animated Proof Stepper (Resolution / Forward / Backward)
+const PEANUTS_STEPS = {
+  fc: [
+    'Start with known facts: Eats(Bill, Peanuts) and Alive(Bill).',
+    'Rule 4 (Eats ∧ Alive → Food) fires → derives Food(Peanuts)!',
+    'Rule 1 (Food(x) → Likes(John, x)) fires with x = Peanuts → PROVED: Likes(John, Peanuts)!',
+  ],
+  bc: [
+    'Start from Goal: Need to prove Likes(John, Peanuts).',
+    'Match Rule 1 (Food(Peanuts) → Likes(John, Peanuts)) → New Subgoal: Food(Peanuts).',
+    'Match Rule 4 (Eats(x, Peanuts) ∧ Alive(x) → Food(Peanuts)) → Matches Bill! PROVED!',
+  ],
+  res: [
+    'Negate the Goal: Assume ¬Likes(John, Peanuts).',
+    'Resolve ¬Likes(John, Peanuts) with (¬Food(x) ∨ Likes(John, x)) → gives ¬Food(Peanuts).',
+    'Resolve ¬Food(Peanuts) with (¬Eats(x,y) ∨ ¬Alive(x) ∨ Food(y)) + Bill facts → Empty Clause □ (Contradiction)!',
+  ],
+};
+
 export function PeanutsProofVisualizer() {
   const [mode, setMode] = useState<'fc' | 'bc' | 'res'>('fc');
+  const [step, setStep] = useState(0);
+  const steps = PEANUTS_STEPS[mode];
+
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
-        {[
-          { id: 'fc', label: 'Forward Chaining' },
-          { id: 'bc', label: 'Backward Chaining' },
-          { id: 'res', label: 'Resolution Refutation' },
-        ].map((m) => (
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-1.5">
+          {[
+            { id: 'fc', label: 'Forward Chaining' },
+            { id: 'bc', label: 'Backward Chaining' },
+            { id: 'res', label: 'Resolution Refutation' },
+          ].map((m) => (
+            <button
+              key={m.id}
+              onClick={() => {
+                setMode(m.id as typeof mode);
+                setStep(0);
+              }}
+              className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+                mode === m.id
+                  ? 'bg-indigo-600 text-white'
+                  : 'border border-stone-300 bg-white text-stone-700'
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-2">
           <button
-            key={m.id}
-            onClick={() => setMode(m.id as typeof mode)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-              mode === m.id
-                ? 'bg-indigo-600 text-white'
-                : 'border border-stone-300 bg-white text-stone-700'
-            }`}
+            onClick={() => setStep((s) => Math.min(steps.length - 1, s + 1))}
+            disabled={step >= steps.length - 1}
+            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-40"
           >
-            {m.label}
+            <StepForward className="h-3.5 w-3.5" />
+            Next Step
           </button>
-        ))}
+          <button
+            onClick={() => setStep(0)}
+            className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs text-stone-700"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+          </button>
+        </div>
       </div>
 
-      <div className="rounded-xl border border-stone-200 bg-stone-50/70 p-4 text-xs space-y-2">
-        {mode === 'fc' && (
-          <div className="space-y-1.5 font-mono">
-            <div>1. Eats(Bill, Peanuts) ∧ Alive(Bill) → Food(Peanuts)</div>
-            <div>2. Food(Peanuts) + ∀x(Food(x) → Likes(John, x))</div>
-            <div className="font-bold text-emerald-700">3. ∴ Likes(John, Peanuts) PROVED!</div>
-          </div>
-        )}
-        {mode === 'bc' && (
-          <div className="space-y-1.5 font-mono">
-            <div>Goal: Likes(John, Peanuts)?</div>
-            <div> ↳ Subgoal: Food(Peanuts)?</div>
-            <div> ↳ Subgoal: Eats(x, Peanuts) ∧ Alive(x)?</div>
-            <div className="font-bold text-indigo-700"> ↳ Matches x = Bill → TRUE!</div>
-          </div>
-        )}
-        {mode === 'res' && (
-          <div className="space-y-1.5 font-mono">
-            <div>Negate Goal: ¬Likes(John, Peanuts)</div>
-            <div>Resolve with ¬Food(x) ∨ Likes(John, x) → ¬Food(Peanuts)</div>
-            <div>Resolve with Eats/Alive clauses → <span className="font-bold text-rose-700">□ (Contradiction!)</span></div>
-          </div>
-        )}
+      <div className="space-y-2 rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+        {steps.map((s, i) => (
+          <motion.div
+            key={`${mode}-${i}`}
+            animate={{ opacity: i <= step ? 1 : 0.35 }}
+            className={`rounded-lg border px-3 py-2 font-mono text-xs ${
+              i === step
+                ? 'border-indigo-400 bg-indigo-50 text-indigo-950 font-bold'
+                : i < step
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+                  : 'border-stone-200 bg-white text-stone-500'
+            }`}
+          >
+            Step {i + 1}: {s}
+          </motion.div>
+        ))}
         <div className="flex items-center gap-1 pt-1 text-[11px] text-stone-500">
           <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-          All three methods prove the exact same conclusion using different inference directions!
+          All three methods prove "John likes peanuts" using different inference directions!
         </div>
       </div>
     </div>
