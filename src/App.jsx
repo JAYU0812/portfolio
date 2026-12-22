@@ -18,6 +18,7 @@ const QuestionDetail = lazy(() => import("./pages/QuestionDetail"));
 const MedicalStore = lazy(() => import("./pages/demo/MedicalStore"));
 const KiranaStore = lazy(() => import("./pages/demo/KiranaStore"));
 const Salon = lazy(() => import("./pages/demo/Salon"));
+const SecretSemester7AI = lazy(() => import("./pages/SecretSemester7AI"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 function RouteFallback() {
@@ -51,6 +52,9 @@ function App() {
             <Route path="/medical-demo" element={<MedicalStore />} />
             <Route path="/kirana-demo" element={<KiranaStore />} />
             <Route path="/salon-demo" element={<Salon />} />
+
+            {/* Private Unlisted Study Route */}
+            <Route path="/secret/semester7/ai" element={<SecretSemester7AI />} />
 
             {/* 404 Catch-All */}
             <Route path="*" element={<Layout><NotFound /></Layout>} />
