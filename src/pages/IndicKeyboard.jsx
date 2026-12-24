@@ -8,6 +8,7 @@ import {
   Terminal,
   BookOpen,
   Sliders,
+  PlayCircle,
 } from "lucide-react";
 import SEO from "../components/SEO";
 
@@ -192,6 +193,34 @@ export default function IndicKeyboard() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Download & Setup Video Guide */}
+        <section className="mt-10 rounded-2xl border border-black/10 bg-white p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h2 className="text-lg font-bold text-[#121316] flex items-center gap-2">
+              <PlayCircle className="w-5 h-5 text-[#059669]" />
+              How to Download &amp; Run (Video Guide)
+            </h2>
+            <span className="text-xs text-[#656A76]">
+              Watch this quick walkthrough if Windows SmartScreen prompts on first launch
+            </span>
+          </div>
+          <div className="rounded-xl overflow-hidden border border-black/10 bg-slate-950">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              className="w-full max-h-[540px] object-contain"
+              src="/downloads/indickeyboard-guide.mp4"
+            >
+              Your browser does not support the video tag.{" "}
+              <a href="/downloads/indickeyboard-guide.mp4" className="underline text-emerald-400">
+                Download the video guide
+              </a>
+              .
+            </video>
           </div>
         </section>
       </main>
