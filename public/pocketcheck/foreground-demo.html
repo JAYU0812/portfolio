@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foreground Location Demo — Hathvagu</title><meta name="description" content="Demonstration of how Hathvagu (com.pocketcheck.hathvagu) uses FOREGROUND_SERVICE_LOCATION for geofencing leaving checks.">
+<link rel="icon" href="/pocketcheck/img/hathvagu-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/pocketcheck/style.css">
+<style>
+.demo-wrap{padding-block:48px 72px}
+.demo-card{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 18px 40px -24px #0003}
+.video-box{display:flex;justify-content:center;background:#14120f;border-radius:18px;padding:16px;overflow:hidden}
+.video-box video{width:100%;max-width:380px;max-height:76vh;border-radius:14px;background:#000}
+.demo-meta{margin-top:20px;display:grid;gap:10px}
+.demo-meta ul{margin:8px 0 0;padding-left:20px}
+.demo-meta li{margin:6px 0}
+.demo-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:999px;font-weight:700;text-decoration:none;background:#1b1713;color:#f7f5f1}
+.demo-btn.soft{background:var(--peach);color:#1b1713}
+</style>
+</head><body>
+<header class="top"><div class="w"><a class="b" href="/pocketcheck"><img src="/pocketcheck/img/hathvagu-mark.svg" alt="">Hathvagu</a>
+<nav aria-label="Main"><a href="/pocketcheck#screenshots">Screenshots</a><a href="/pocketcheck#permissions">Permissions</a><a href="/pocketcheck/privacy">Privacy</a><a href="/pocketcheck/terms">Terms</a></nav></div></header>
+
+<main class="w demo-wrap">
+  <span class="gu">હાથવગું</span>
+  <h1>Foreground Service Location Demo</h1>
+  <p class="mute" style="margin-top:10px;max-width:64ch">
+    Demonstration of how <strong>Hathvagu</strong> (<code>com.pocketcheck.hathvagu</code>) uses
+    <code>FOREGROUND_SERVICE_LOCATION</code> for <strong>Geofencing</strong> leaving-check reminders.
+  </p>
+
+  <div class="demo-card">
+    <div class="video-box">
+      <video controls playsinline preload="metadata" poster="/pocketcheck/img/leaving-check.webp">
+        <source src="/pocketcheck/foreground-video.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+    </div>
+
+    <div class="demo-meta">
+      <h2>What this video demonstrates</h2>
+      <ul>
+        <li><strong>User opt-in &amp; permission:</strong> Enabling background leaving checks and granting Location &amp; Notification permissions.</li>
+        <li><strong>Persistent foreground notification:</strong> Minimizing the app and showing the ongoing <em>"Hathvagu is watching — You'll get a check when you leave a place."</em> notification.</li>
+        <li><strong>Geofencing alert:</strong> Triggering the leaving-check notification when exiting a saved place so the user remembers their essentials.</li>
+      </ul>
+      <div class="demo-actions">
+        <a class="demo-btn" href="/pocketcheck/foreground-video.mp4" target="_blank" rel="noopener">Open Direct MP4</a>
+        <a class="demo-btn soft" href="/pocketcheck">Back to Hathvagu Overview</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="w"><div><div class="b"><img src="/pocketcheck/img/hathvagu-mark.svg" alt="">Hathvagu</div><p class="mute" style="margin-top:8px">Made in Ahmedabad, Gujarat.</p></div>
+<div><a href="/pocketcheck#screenshots">Screenshots</a><a href="/pocketcheck#permissions">App permissions</a><a href="/pocketcheck/foreground-demo">Foreground demo</a><a href="/pocketcheck#contact">Contact</a></div>
+<div><a href="/pocketcheck/privacy">Privacy policy</a><a href="/pocketcheck/terms">Terms and conditions</a><a href="/pocketcheck/delete-account">Delete account</a></div></div></footer>
+</body></html>
