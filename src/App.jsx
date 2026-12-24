@@ -19,6 +19,7 @@ const MedicalStore = lazy(() => import("./pages/demo/MedicalStore"));
 const KiranaStore = lazy(() => import("./pages/demo/KiranaStore"));
 const Salon = lazy(() => import("./pages/demo/Salon"));
 const SecretSemester7AI = lazy(() => import("./pages/SecretSemester7AI"));
+const IndicKeyboard = lazy(() => import("./pages/IndicKeyboard"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 function RouteFallback() {
@@ -55,6 +56,9 @@ function App() {
 
             {/* Private Unlisted Study Route */}
             <Route path="/secret/semester7/ai" element={<SecretSemester7AI />} />
+
+            {/* Indic Keyboard Windows App Download */}
+            <Route path="/indickeyboard" element={<Layout><IndicKeyboard /></Layout>} />
 
             {/* 404 Catch-All */}
             <Route path="*" element={<Layout><NotFound /></Layout>} />
