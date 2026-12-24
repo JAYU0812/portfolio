@@ -1,189 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Hathvagu</title>
-  <style>
-    :root {
-      --bg: #f7f5f1;
-      --card: #ffffff;
-      --accent: #fde3c6;
-      --text: #2a1d12;
-      --muted: #6b5a4b;
-      --border: #e6dfd5;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #14120f;
-        --card: #1e1a16;
-        --accent: #3a2717;
-        --text: #f5efe8;
-        --muted: #b8aa9c;
-        --border: #332b23;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    header {
-      background: var(--accent);
-      padding: 2rem 1.25rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .wrap {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    header h1 {
-      margin: 0 0 0.25rem;
-      font-size: 1.75rem;
-    }
-    header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    main {
-      padding: 1.75rem 1.25rem 3rem;
-    }
-    section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 1rem;
-    }
-    h2 {
-      margin-top: 0;
-      font-size: 1.15rem;
-    }
-    ul {
-      padding-left: 1.25rem;
-      margin: 0.5rem 0 0;
-    }
-    li + li {
-      margin-top: 0.45rem;
-    }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88em;
-      background: var(--bg);
-      padding: 0.1em 0.35em;
-      border-radius: 4px;
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 1.5rem;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="wrap">
-      <h1>Privacy Policy for Hathvagu</h1>
-      <p>Package: <code>com.pocketcheck.hathvagu</code> &middot; Effective Date: December 12, 2026</p>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section>
-      <h2>Overview</h2>
-      <p>
-        Hathvagu ("the App") is a personal checklist, leaving-check, and item-reminder app.
-        Your privacy is important to us: Hathvagu is designed to work locally on your device
-        without requiring an account, and we do not sell, rent, or share your personal data
-        with third-party advertisers or data brokers.
-      </p>
-    </section>
-
-    <section>
-      <h2>Data Stored on Your Device</h2>
-      <p>
-        All app data—including your checklists, saved places, reminders, saved Bluetooth items,
-        Wi-Fi place names, and spot photos—is stored locally on your device using Android
-        storage (WebView local storage and Android SharedPreferences). We do not operate a
-        remote server that collects or stores your personal data.
-      </p>
-    </section>
-
-    <section>
-      <h2>Permissions &amp; How They Are Used</h2>
-      <ul>
-        <li>
-          <strong>Location (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, <code>FOREGROUND_SERVICE_LOCATION</code>):</strong>
-          Used on-device to detect when you leave a saved place, to read the name of your
-          currently connected Wi-Fi network (required by Android), and to record the last-seen
-          location on your device when a saved Bluetooth item disconnects. While background
-          leaving checks are enabled, a persistent notification is shown.
-        </li>
-        <li>
-          <strong>Bluetooth (<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>):</strong>
-          Used to scan for nearby Bluetooth devices and detect when your saved Bluetooth items
-          disconnect so you can see where they were last seen.
-        </li>
-        <li>
-          <strong>Notifications &amp; Exact Alarms (<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code>):</strong>
-          Used to send leaving-check alerts and scheduled reminders on time, and to restore
-          scheduled reminders after your device restarts.
-        </li>
-        <li>
-          <strong>Wi-Fi &amp; Network State (<code>ACCESS_WIFI_STATE</code>, <code>ACCESS_NETWORK_STATE</code>, <code>INTERNET</code>):</strong>
-          Used to detect when you join or leave a saved Wi-Fi network for leaving checks, and
-          to open external links (such as map links) when you tap them.
-        </li>
-        <li>
-          <strong>Camera &amp; Photos (optional):</strong>
-          Used only when you explicitly choose to take or select a photo for a spot. Photos
-          remain stored locally on your device.
-        </li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Data Sharing &amp; Third Parties</h2>
-      <p>
-        Hathvagu does not transmit your location, checklists, reminders, or Bluetooth data to
-        external analytics or advertising SDKs. If you tap an external map link inside the App,
-        it opens in your device's browser or maps app, which is governed by that app's own
-        privacy policy.
-      </p>
-    </section>
-
-    <section>
-      <h2>Data Retention &amp; Deletion</h2>
-      <p>
-        Because your data is stored locally on your device, you can delete individual items
-        inside the App at any time, or remove all App data by clearing the App's storage in
-        Android Settings or uninstalling Hathvagu.
-      </p>
-    </section>
-
-    <section>
-      <h2>Children's Privacy</h2>
-      <p>
-        Hathvagu does not knowingly collect personal information from children under 13.
-      </p>
-    </section>
-
-    <section>
-      <h2>Contact Us</h2>
-      <p>
-        If you have questions about this Privacy Policy, please contact us at:
-        <a href="mailto:shubhangihingu@gmail.com"><strong>shubhangihingu@gmail.com</strong></a>
-      </p>
-    </section>
-
-    <footer>
-      &copy; 2026 Hathvagu (<code>com.pocketcheck.hathvagu</code>)
-    </footer>
-  </main>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hathvagu privacy policy</title><meta name="claude:search" content="Privacy policy for the Hathvagu Android app: what data it uses, what stays on the phone, what is synced, permissions, AI help, retention and deletion."><meta name="description" content="Privacy policy for the Hathvagu Android app: what data it uses, what stays on the phone, what is synced, permissions, AI help, retention and deletion.">
+<meta property="og:title" content="Hathvagu privacy policy"><meta property="og:description" content="Privacy policy for the Hathvagu Android app: what data it uses, what stays on the phone, what is synced, permissions, AI help, retention and deletion."><meta property="og:image" content="img/share.png">
+<link rel="icon" href="img/hathvagu-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="w"><a class="b" href="index.html"><img src="img/hathvagu-mark.svg" alt="">Hathvagu</a>
+<nav aria-label="Main"><a href="index.html#screenshots">Screenshots</a><a href="index.html#features">Features</a><a href="index.html#permissions">Permissions</a><a href="privacy.html">Privacy</a><a href="index.html#contact">Contact</a></nav></div></header>
+<main class="w doc"><h1>Privacy policy</h1><p class="mute" style="margin-top:12px">Hathvagu for Android and this website. Effective 24 December 2026.</p>
+<div class="sum"><p><b>In short.</b> Without an account, your lists, places and history stay on your phone. If you sign in, they are saved to your account so they can sync. Hathvagu has no ads and does not sell your data.</p></div>
+<h2>Who is responsible</h2><p>Hathvagu is made by Shubhangi Hingu, Ahmedabad, Gujarat, India. For any privacy question, write to <a href="mailto:shubhangihingu@gmail.com">shubhangihingu@gmail.com</a>.</p>
+<h2>What Hathvagu uses</h2><table class="stack"><thead><tr><th style="width:26%">Data</th><th>Why</th><th style="width:28%">Where it’s kept</th></tr></thead><tbody>
+<tr><td>Email and password</td><td>To create your account and sign you in. The password is handled by Firebase Authentication; the developer can’t see it.</td><td>Firebase, only if you sign up</td></tr>
+<tr><td>Name</td><td>To greet you. Optional.</td><td>Phone, and your account if signed in</td></tr>
+<tr><td>Items, places, check-ins, tasks, bill names and amounts, work days, notes</td><td>These are the lists and reminders you create.</td><td>Phone, and your account if signed in</td></tr>
+<tr><td>Location</td><td>To save the position of a place, notice when you leave it, and note where a Bluetooth device was last seen.</td><td>Your moving position is checked on the phone and not stored as a trail. Saved place and last-seen positions are kept on the phone, and in your account if signed in</td></tr>
+<tr><td>Wi-Fi network name</td><td>To check you in at a place, and to start the leaving check when you drop off its Wi-Fi.</td><td>Phone, and your account if signed in</td></tr>
+<tr><td>Bluetooth devices</td><td>To show nearby devices and find ones you saved. Only devices you save are remembered, with their name and Bluetooth address.</td><td>Phone, and your account if signed in</td></tr>
+<tr><td>Photos</td><td>Only the photo you choose or take for “Where did I keep it?”. A smaller copy is stored.</td><td>Phone, and your account if signed in</td></tr></tbody></table>
+<p style="margin-top:16px">Item names and notes can say something about your health or money, for example a medicine or a bill. Only write what you are comfortable saving.</p>
+<h2>Location when the app is closed</h2><p>If you turn on <b>Auto leaving check</b>, or save a Wi-Fi network for a place, Hathvagu keeps running as a foreground service. With Auto leaving check on, it uses your location even when the app is closed or not in use, to tell when you have left the place you are checked in to.</p><p>A notification saying “Hathvagu is watching” is there while this runs. You can switch Auto leaving check off under You, or remove location access in your phone’s settings. Location is never used for advertising.</p>
+<h2>AI help</h2><p>AI buttons are optional. When you tap one, the text needed for that request is sent to Google’s Gemini through Firebase AI Logic. Depending on the button, this is your typed note or plan, item and place names, the days marked in your work calendar, or a summary of what you forgot. Your location is not sent.</p>
+<h2>Services that process data</h2><p>Hathvagu uses these Google services, and they receive data only to run the app:</p><ul><li>Firebase Authentication and Cloud Firestore, for accounts and sync</li><li>Firebase AI Logic and Gemini, for AI help</li><li>Firebase App Check with reCAPTCHA Enterprise, to block abuse</li><li>Google Fonts and Google’s file servers, to load fonts and app libraries</li></ul><p>When the app is online, these services can receive technical details such as your IP address and device information, even if you have no account. See <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. Tapping Map opens the saved position in Google Maps. Data may be processed outside India.</p><p>Your data is not sold, and is not shared with anyone else unless the law requires it.</p>
+<h2>Security</h2><p>Data travels between the app and Google’s servers over an encrypted connection. No system is perfectly secure, so please use a strong password.</p>
+<h2>How long it’s kept</h2><ul><li><b>On your phone:</b> until you delete it, clear the app’s data or uninstall. If you use Android backup, a copy may also be in your own Google backup.</li><li><b>In your account:</b> until you delete it or ask for your account to be deleted. Requests are completed within 30 days.</li></ul>
+<h2>Your choices</h2><p>You can edit or delete items, places, tasks and notes in the app, refuse any permission, or use the app without an account. You can also write to <a href="mailto:shubhangihingu@gmail.com">shubhangihingu@gmail.com</a> to see, correct or delete your data, to withdraw consent, or to raise a complaint. <a href="delete-account.html">How to delete your account</a>.</p>
+<h2>Children</h2><p>Hathvagu is not aimed at children, and accounts are for people aged 18 or over, or with a parent’s permission. If you believe a child has signed up without permission, write in and the account will be removed.</p>
+<h2>This website</h2><p>This website has no sign-up, cookies or trackers of its own. The company that hosts it may keep ordinary access logs.</p>
+<h2>Changes</h2><p>If this policy changes, the new version and its date will appear here. Important changes will also be mentioned in the app.</p></main>
+<footer><div class="w"><div><div class="b"><img src="img/hathvagu-mark.svg" alt="">Hathvagu</div><p>હાથવગું, everything within reach.<br>Made by Shubhangi Hingu, Ahmedabad.</p></div>
+<div><a href="index.html#screenshots">Screenshots</a><a href="index.html#permissions">App permissions</a><a href="index.html#details">App details</a><a href="index.html#logo">Logo</a></div>
+<div><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and conditions</a><a href="delete-account.html">Delete your account</a><a href="mailto:shubhangihingu@gmail.com">shubhangihingu@gmail.com</a></div></div></footer>
+</body></html>
