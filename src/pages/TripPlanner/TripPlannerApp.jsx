@@ -178,22 +178,40 @@ export default function TripPlannerApp() {
   const [customUpdateMsg, setCustomUpdateMsg] = useState("");
   const lastNotifIdRef = useRef(null);
 
-  // Theme tokens: Crisp off-white canvas + pure white cards (Light) and Pure black + elevated charcoal (Dark)
+  // Theme tokens: Crisp off-white canvas + pure white cards with elevation/hover (Light) and Pure black (Dark)
   const pageClass = isDark ? "bg-black text-neutral-100" : "bg-[#F4F5F7] text-neutral-900";
   const cardClass = isDark
-    ? "border-white/12 bg-[#0F1012] shadow-none"
-    : "border-black/10 bg-white shadow-sm";
+    ? "border-white/12 bg-[#0F1012] transition-all duration-200 hover:border-white/25"
+    : "border-black/10 bg-white shadow-sm transition-all duration-200 hover:shadow-md hover:border-black/20";
+  const interactiveCardClass = `${cardClass} hover:-translate-y-0.5 active:scale-[0.99]`;
   const subtleSurfaceClass = isDark
-    ? "border-white/10 bg-[#17181C]"
-    : "border-black/8 bg-[#F8F9FA]";
+    ? "border-white/10 bg-[#17181C] transition-colors duration-150"
+    : "border-black/8 bg-[#F8F9FA] transition-colors duration-150";
+  // 16px (text-base) on mobile prevents iOS Safari auto-zoom on input focus
   const inputClass = isDark
-    ? "border-white/15 bg-black text-neutral-100 placeholder:text-neutral-500 focus:border-teal-400"
-    : "border-black/15 bg-white text-neutral-900 placeholder:text-neutral-400 focus:border-teal-700";
+    ? "min-w-0 w-full max-w-full border-white/15 bg-black text-base sm:text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-teal-400 transition-colors"
+    : "min-w-0 w-full max-w-full border-black/15 bg-white text-base sm:text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-teal-700 transition-colors";
   const mutedText = isDark ? "text-neutral-400" : "text-neutral-600";
-  const primaryBtn = isDark ? "bg-neutral-100 text-black hover:bg-white" : "bg-neutral-900 text-white hover:bg-black";
+  const primaryBtn = isDark
+    ? "bg-neutral-100 text-black hover:bg-white transition-all duration-150 active:scale-[0.98]"
+    : "bg-neutral-900 text-white hover:bg-black hover:shadow-sm transition-all duration-150 active:scale-[0.98]";
   const disabledBtn = isDark ? "bg-neutral-800 text-neutral-500 cursor-not-allowed" : "bg-neutral-200 text-neutral-400 cursor-not-allowed";
   const accentText = isDark ? "text-teal-400" : "text-teal-700";
   const accentBorder = isDark ? "border-teal-400/50 bg-teal-400/10" : "border-teal-700/40 bg-teal-50";
+
+  // Request browser notification permission immediately on entering the site
+  useEffect(() => {
+    if (typeof Notification === "undefined") return;
+    if (Notification.permission === "default") {
+      try {
+        Notification.requestPermission()
+          .then((perm) => setNotifPermission(perm))
+          .catch(() => {});
+      } catch {
+        // Safari may require a user tap; fallback banner handles it
+      }
+    }
+  }, []);
 
   // Direct login via ?token= link
   useEffect(() => {
@@ -715,7 +733,7 @@ export default function TripPlannerApp() {
   const filteredContacts = contactFilter === "All" ? contacts : contacts.filter((c) => c.category === contactFilter);
 
   return (
-    <div className={`min-h-screen flex flex-col justify-between transition-colors duration-200 ${pageClass}`}>
+    <div className={`min-h-screen w-full overflow-x-hidden flex flex-col justify-between transition-colors duration-200 ${pageClass}`}>
       {/* HEADER WITH PROMINENT LIGHT / DARK TOGGLE */}
       <header className={`sticky top-0 z-40 border-b backdrop-blur-md ${isDark ? "border-white/10 bg-black/95" : "border-black/10 bg-white/95"}`}>
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
@@ -771,15 +789,15 @@ export default function TripPlannerApp() {
         </div>
       </header>
 
-      {/* NOTIFICATION PERMISSION POPUP */}
-      {stage === "itinerary" && notifPermission === "default" && !dismissedPermPrompt && (
-        <div className="mx-auto mt-4 w-full max-w-6xl px-4 sm:px-6">
-          <div className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4 text-xs ${accentBorder}`}>
-            <div className="flex items-center gap-2.5">
+      {/* NOTIFICATION PERMISSION BANNER (fallback if browser requires user tap) */}
+      {notifPermission === "default" && !dismissedPermPrompt && (
+        <div className="mx-auto mt-3 w-full max-w-6xl px-4 sm:px-6">
+          <div className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3.5 text-xs ${accentBorder}`}>
+            <div className="flex items-center gap-2.5 min-w-0">
               <Bell className={`h-4 w-4 shrink-0 stroke-[1.5] ${accentText}`} />
-              <span>Enable trip notifications so you and your group get live itinerary updates</span>
+              <span>Allow trip notifications to get live updates when plans change</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <button onClick={requestNotificationPermission} className={`rounded-lg px-3.5 py-2 text-xs font-medium cursor-pointer ${primaryBtn}`}>Allow</button>
               <button onClick={() => setDismissedPermPrompt(true)} className={`rounded-lg border px-3 py-2 text-xs cursor-pointer ${subtleSurfaceClass}`}>Later</button>
             </div>
@@ -838,7 +856,7 @@ export default function TripPlannerApp() {
           <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2">
             <button
               onClick={() => setStage("step1")}
-              className={`group flex flex-col justify-between rounded-2xl border p-6 text-left transition-colors cursor-pointer ${cardClass}`}
+              className={`group flex flex-col justify-between rounded-2xl border p-5 sm:p-6 text-left cursor-pointer ${interactiveCardClass}`}
             >
               <div>
                 <div className="flex items-center gap-2.5">
@@ -853,7 +871,7 @@ export default function TripPlannerApp() {
               </div>
             </button>
 
-            <div className={`flex flex-col justify-between rounded-2xl border p-6 ${cardClass}`}>
+            <div className={`flex flex-col justify-between rounded-2xl border p-5 sm:p-6 ${cardClass}`}>
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
@@ -1239,9 +1257,9 @@ export default function TripPlannerApp() {
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className={`space-y-4 rounded-2xl border p-5 sm:p-6 lg:col-span-7 ${cardClass}`}>
                 <h2 className="text-base font-semibold">Train schedule</h2>
-                <form onSubmit={(e) => { e.preventDefault(); fetchTrain(trainNo, pnrInput); }} className="flex gap-2">
-                  <input type="text" value={trainNo} onChange={(e) => setTrainNo(e.target.value)} placeholder="Train number" className={`flex-1 rounded-lg border px-3 py-2.5 text-sm font-mono focus:outline-none ${inputClass}`} />
-                  <button type="submit" className={`rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer ${primaryBtn}`}>Fetch</button>
+                <form onSubmit={(e) => { e.preventDefault(); fetchTrain(trainNo, pnrInput); }} className="flex flex-col sm:flex-row gap-2">
+                  <input type="text" value={trainNo} onChange={(e) => setTrainNo(e.target.value)} placeholder="Train number" className={`flex-1 rounded-lg border px-3 py-2.5 font-mono focus:outline-none ${inputClass}`} />
+                  <button type="submit" className={`rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer shrink-0 ${primaryBtn}`}>Fetch</button>
                 </form>
                 {trainLoading ? (
                   <div className={`flex items-center gap-2 py-4 text-sm ${mutedText}`}><Loader2 className="h-4 w-4 animate-spin" /> Loading</div>
@@ -1260,9 +1278,9 @@ export default function TripPlannerApp() {
                   <Ticket className={`h-4 w-4 stroke-[1.5] ${mutedText}`} />
                   <h2 className="text-base font-semibold">Train PNR status</h2>
                 </div>
-                <form onSubmit={(e) => { e.preventDefault(); fetchTrain(trainNo, pnrInput); }} className="flex gap-2">
-                  <input type="text" inputMode="numeric" maxLength={10} value={pnrInput} onChange={(e) => setPnrInput(e.target.value.replace(/\D/g, ""))} placeholder="10-digit PNR" className={`flex-1 rounded-lg border px-3 py-2.5 text-sm font-mono focus:outline-none ${inputClass}`} />
-                  <button type="submit" className={`rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer ${primaryBtn}`}>Check</button>
+                <form onSubmit={(e) => { e.preventDefault(); fetchTrain(trainNo, pnrInput); }} className="flex flex-col sm:flex-row gap-2">
+                  <input type="text" inputMode="numeric" maxLength={10} value={pnrInput} onChange={(e) => setPnrInput(e.target.value.replace(/\D/g, ""))} placeholder="10-digit PNR" className={`flex-1 rounded-lg border px-3 py-2.5 font-mono focus:outline-none ${inputClass}`} />
+                  <button type="submit" className={`rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer shrink-0 ${primaryBtn}`}>Check</button>
                 </form>
                 {trainData?.pnrResult && (
                   <div className={`rounded-xl border p-4 text-xs space-y-1.5 ${subtleSurfaceClass}`}>
@@ -1299,10 +1317,10 @@ export default function TripPlannerApp() {
               <div className={`space-y-3 rounded-2xl border p-5 sm:p-6 lg:col-span-5 ${cardClass}`}>
                 <h2 className="text-base font-semibold">Flight PNR</h2>
                 <form onSubmit={(e) => { e.preventDefault(); fetchFlight(flightPnr, flightNoInput); }} className="space-y-2">
-                  <input type="text" value={flightPnr} onChange={(e) => setFlightPnr(e.target.value.toUpperCase())} placeholder="Booking PNR" className={`w-full rounded-lg border px-3 py-2.5 text-sm font-mono focus:outline-none ${inputClass}`} />
-                  <div className="flex gap-2">
-                    <input type="text" value={flightNoInput} onChange={(e) => setFlightNoInput(e.target.value.toUpperCase())} placeholder="Flight number" className={`flex-1 rounded-lg border px-3 py-2.5 text-sm font-mono focus:outline-none ${inputClass}`} />
-                    <button type="submit" className={`rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer ${primaryBtn}`}>Verify</button>
+                  <input type="text" value={flightPnr} onChange={(e) => setFlightPnr(e.target.value.toUpperCase())} placeholder="Booking PNR" className={`rounded-lg border px-3 py-2.5 font-mono focus:outline-none ${inputClass}`} />
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input type="text" value={flightNoInput} onChange={(e) => setFlightNoInput(e.target.value.toUpperCase())} placeholder="Flight number" className={`flex-1 rounded-lg border px-3 py-2.5 font-mono focus:outline-none ${inputClass}`} />
+                    <button type="submit" className={`rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer shrink-0 ${primaryBtn}`}>Verify</button>
                   </div>
                 </form>
                 {flightData?.pnrStatus && (
@@ -1336,7 +1354,7 @@ export default function TripPlannerApp() {
                       {f.label}
                     </button>
                   ))}
-                  <input type="number" value={mileage} onChange={(e) => setMileage(e.target.value)} placeholder="km per unit" className={`w-32 rounded-lg border px-3 py-2 text-sm font-mono focus:outline-none ${inputClass}`} />
+                  <input type="number" value={mileage} onChange={(e) => setMileage(e.target.value)} placeholder="km per unit" className={`w-full sm:w-36 rounded-lg border px-3 py-2 font-mono focus:outline-none ${inputClass}`} />
                   <button onClick={() => fetchCar(fuel, mileage)} className={`rounded-lg border px-3 py-2 text-sm font-medium cursor-pointer ${subtleSurfaceClass}`}>Update</button>
                 </div>
 
