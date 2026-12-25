@@ -1,0 +1,20 @@
+﻿@font-face{font-family:"Baloo Bhai 2";src:url(/shubhangi/drawstring/img/baloo-600.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:"Baloo Bhai 2";src:url(/shubhangi/drawstring/img/baloo-700.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Mukta Vaani";src:url(/shubhangi/drawstring/img/mukta-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"Mukta Vaani";src:url(/shubhangi/drawstring/img/mukta-600.woff2);font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--rani:light-dark(#5a1a4a,#4a153d);--deep:light-dark(#2c0c30,#1f0823);--gold:#ecc26a;--bg:light-dark(#f9f5f8,#150b14);--card:light-dark(#fff,#211320);--soft:light-dark(#f4eaf2,#2f1c2d);--line:light-dark(#e3d2df,#442b41);--ink:light-dark(#26101f,#f8ebf4);--dim:light-dark(#6b5262,#c3a5bb);--link:light-dark(#7a2a66,#e79bd0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Mukta Vaani",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{margin:0;font-family:"Baloo Bhai 2","Mukta Vaani",system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}h1{font-size:clamp(38px,5.6vw,60px)}h2{font-size:clamp(30px,3.8vw,42px)}h3{font-size:22px;line-height:1.2}
+p{margin:0;max-width:64ch}a{color:var(--link);font-weight:600;text-underline-offset:3px}b{font-weight:600}:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.w{max-width:1160px;margin:auto;padding-inline:24px}.band{padding-block:84px}.dim{color:var(--dim)}
+.top{position:sticky;top:0;z-index:5;background:#5a1a4a;color:#fff}.top .w{display:flex;align-items:center;gap:24px;min-height:68px}.top .b{display:flex;align-items:center;gap:10px;margin-right:auto;color:#fff;text-decoration:none;font:700 26px/1 "Baloo Bhai 2"}.b img{height:38px;width:35px}
+.top nav{display:flex;gap:2px}.top nav a{color:#fff;text-decoration:none;font-size:16px;padding:9px 12px;border-radius:99px}.top nav a:hover{background:#ffffff1f}
+.plum{background:radial-gradient(#ecc26a29 1.4px,transparent 1.6px) 0 0/34px 34px,linear-gradient(150deg,#5a1a4a,#2c0c30);color:#fff}
+footer{background:#1f0823;color:#f8ebf4;padding-block:56px}footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}footer a{display:block;color:#f8ebf4;padding:6px 0;text-decoration:none;font-size:16px;overflow-wrap:anywhere}footer a:hover{text-decoration:underline}footer p{color:#c3a5bb;font-size:16px}footer .b{display:flex;gap:10px;align-items:center;font:700 26px/1 "Baloo Bhai 2";margin-bottom:12px}
+.doc{max-width:840px;padding-block:56px 96px}.doc h2{font-size:28px;margin:44px 0 8px}.doc p+p,.doc ul{margin-top:12px}.doc ul{padding-left:22px}.doc li{margin:7px 0;max-width:62ch}.sum{background:var(--soft);border-radius:20px;padding:22px 24px;margin-top:26px}
+table{width:100%;border-collapse:collapse;font-size:17px;margin-top:18px}th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}th{font-size:15px;color:var(--dim);font-weight:600}td:first-child{font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:52px;border-radius:14px;padding:4px 24px;background:var(--gold);color:#26101f;text-decoration:none}
+@media(max-width:720px){.band{padding-block:60px}.top .w{flex-wrap:wrap;gap:0 12px;padding-block:8px}.top nav{overflow-x:auto;width:100%;margin-inline:-12px;scrollbar-width:none}.top nav a{flex:none}footer .w{grid-template-columns:1fr}.stack thead{display:none}.stack tr{display:block;border-bottom:1px solid var(--line);padding:14px 0}.stack td{display:block;border:0;padding:2px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
