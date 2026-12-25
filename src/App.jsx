@@ -18,6 +18,7 @@ const QuestionDetail = lazy(() => import("./pages/QuestionDetail"));
 const MedicalStore = lazy(() => import("./pages/demo/MedicalStore"));
 const KiranaStore = lazy(() => import("./pages/demo/KiranaStore"));
 const Salon = lazy(() => import("./pages/demo/Salon"));
+const TripPlannerApp = lazy(() => import("./pages/TripPlanner/TripPlannerApp"));
 const SecretSemester7AI = lazy(() => import("./pages/SecretSemester7AI"));
 const IndicKeyboard = lazy(() => import("./pages/IndicKeyboard"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -53,6 +54,9 @@ function App() {
             <Route path="/medical-demo" element={<MedicalStore />} />
             <Route path="/kirana-demo" element={<KiranaStore />} />
             <Route path="/salon-demo" element={<Salon />} />
+
+            {/* Standalone Trip Planner App */}
+            <Route path="/trip-planner/*" element={<TripPlannerApp />} />
 
             {/* Private Unlisted Study Route */}
             <Route path="/secret/semester7/ai" element={<SecretSemester7AI />} />
