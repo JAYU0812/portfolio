@@ -82,6 +82,41 @@ const DAY1_STEPS = [
     badge: "Pay ₹7,000 (₹2k refund)",
     mapsUrl: JOY_RIDE_MAPS_URL,
   },
+  {
+    id: "veg-lunch",
+    time: "12:00 PM",
+    title: "Vegetarian Lunch near Candolim",
+    subtitle: "Proper veg meal near your base before starting beach hopping",
+    badge: "Veg Lunch",
+  },
+  {
+    id: "calangute",
+    time: "01:00 PM",
+    title: "Calangute Beach",
+    subtitle: "Beach walk, coastal views, and group photos",
+    badge: "North Goa",
+  },
+  {
+    id: "baga-watersports",
+    time: "02:30 PM",
+    title: "Baga Beach & 5-in-1 Water Sports",
+    subtitle: "Parasailing, Jet Ski, Banana Boat, Bumper Ride & Speedboat combo (confirm price before paying)",
+    badge: "On the spot",
+  },
+  {
+    id: "candolim-sunset",
+    time: "05:00 PM",
+    title: "Candolim Beach Sunset",
+    subtitle: "Golden hour sunset back near Beach Stay by Tiku",
+    badge: "Sunset",
+  },
+  {
+    id: "titos-party",
+    time: "08:00 PM onwards",
+    title: "Party Night at Tito's Lane, Baga",
+    subtitle: "Pick one main club (Club Tito's, Cafe Mambo, or Hammerzz). Return to stay by taxi — no scooties after drinks",
+    badge: "Main Party Night 1",
+  },
 ];
 
 const JOURNEY_LEGS = [
@@ -921,7 +956,7 @@ export default function TripPlannerApp() {
                   <motion.div
                     className="h-full rounded-full bg-gradient-to-r from-teal-500 to-amber-500"
                     initial={{ width: "0%" }}
-                    animate={{ width: `${day1StepIdx === 0 ? 15 : day1StepIdx === 1 ? 45 : day1StepIdx === 2 ? 75 : 100}%` }}
+                    animate={{ width: `${Math.round(((day1StepIdx + 1) / DAY1_STEPS.length) * 100)}%` }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
                   />
                 </div>
@@ -964,6 +999,11 @@ export default function TripPlannerApp() {
                     </motion.div>
                   );
                 })}
+              </div>
+
+              <div className={`mt-5 rounded-xl border p-3.5 text-xs ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-amber-50/40"}`}>
+                <span className="font-semibold">Day 1 Estimated Budget (4 Adults):</span>{" "}
+                <span className={mutedText}>₹5,800–8,600 sightseeing &amp; food + ₹4,000–7,000 nightlife &amp; taxi</span>
               </div>
             </motion.div>
           )}
