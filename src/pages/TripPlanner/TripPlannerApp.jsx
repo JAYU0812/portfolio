@@ -20,8 +20,10 @@ import {
   Ticket,
   Copy,
   Check,
+  Loader2,
+  RefreshCw,
 } from "lucide-react";
-import { pingTripBackend } from "./api";
+import { TRIP_API_BASE, pingTripBackend } from "./api";
 
 const SQUAD_MEMBERS = [
   { id: 1, name: "Jay Soni", initials: "JS" },
@@ -124,6 +126,8 @@ export default function TripPlannerApp() {
   const [activeLeg, setActiveLeg] = useState(0); // 0: Bus, 1: Transfer, 2: Train
   const [isPlaying, setIsPlaying] = useState(true);
   const [copiedPnr, setCopiedPnr] = useState(false);
+  const [pnrResult, setPnrResult] = useState(null);
+  const [pnrLoading, setPnrLoading] = useState(false);
   const [notifPerm, setNotifPerm] = useState(() =>
     typeof Notification !== "undefined" ? Notification.permission : "default"
   );
@@ -163,6 +167,19 @@ export default function TripPlannerApp() {
   const replayJourney = () => {
     setActiveLeg(0);
     setIsPlaying(true);
+  };
+
+  const checkLivePnr = async () => {
+    setPnrLoading(true);
+    try {
+      const r = await fetch(`${TRIP_API_BASE}/api/pnr/${TRAIN_PNR}`);
+      const data = await r.json();
+      setPnrResult(data);
+    } catch {
+      setPnrResult({ error: "Could not reach backend to check PNR." });
+    } finally {
+      setPnrLoading(false);
+    }
   };
 
   const currentLeg = JOURNEY_LEGS[activeLeg];
@@ -473,10 +490,20 @@ export default function TripPlannerApp() {
                       {currentLeg.badge}
                     </span>
                     {currentLeg.id === "train" && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/15 px-3 py-1 font-mono text-xs font-semibold text-teal-700 dark:text-teal-300">
-                        <Ticket className="h-3 w-3" />
-                        PNR: {TRAIN_PNR}
-                      </span>
+                      <>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/15 px-3 py-1 font-mono text-xs font-semibold text-teal-700 dark:text-teal-300">
+                          <Ticket className="h-3 w-3" />
+                          PNR: {TRAIN_PNR}
+                        </span>
+                        <button
+                          onClick={checkLivePnr}
+                          disabled={pnrLoading}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-teal-600 px-3 py-1 text-xs font-semibold text-white transition hover:bg-teal-700 cursor-pointer"
+                        >
+                          {pnrLoading ? <Loader2 className="h-3 w-3 animate-spin" /> : <RefreshCw className="h-3 w-3" />}
+                          <span>{pnrLoading ? "Checking..." : "Check Live PNR"}</span>
+                        </button>
+                      </>
                     )}
                   </div>
                   <h3 className="mt-2.5 text-lg font-bold sm:text-xl">{currentLeg.title}</h3>
@@ -512,6 +539,42 @@ export default function TripPlannerApp() {
                   </span>
                 ))}
               </div>
+
+              {/* Live RapidAPI PNR Result */}
+              {currentLeg.id === "train" && pnrResult && (
+                <div
+                  className={`mt-5 rounded-xl border p-4 text-xs ${
+                    isDark ? "border-teal-400/30 bg-teal-400/10" : "border-teal-600/25 bg-teal-50/70"
+                  }`}
+                >
+                  {pnrResult.error || pnrResult.configured === false ? (
+                    <div>
+                      <div className="font-semibold">PNR {TRAIN_PNR}</div>
+                      <div className={`mt-1 ${mutedText}`}>{pnrResult.message || pnrResult.error}</div>
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono font-bold">
+                          PNR {pnrResult.pnr} · {pnrResult.trainNumber} {pnrResult.trainName}
+                        </span>
+                        <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-semibold text-emerald-700 dark:text-emerald-300">
+                          {pnrResult.chartPrepared ? "Chart Prepared" : "Live Status"}
+                        </span>
+                      </div>
+                      {Array.isArray(pnrResult.passengers) && pnrResult.passengers.length > 0 && (
+                        <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                          {pnrResult.passengers.map((p, i) => (
+                            <div key={i} className={`rounded-lg border px-3 py-1.5 font-mono ${isDark ? "border-white/10 bg-black/30" : "border-black/10 bg-white"}`}>
+                              Passenger {p.Number || i + 1}: {p.CurrentStatus || p.currentStatus || p.BookingStatus || "Checked"}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
             </motion.div>
           </AnimatePresence>
         </motion.div>
