@@ -17,8 +17,20 @@ import {
   Compass,
   Coffee,
   Sparkles,
+  Ticket,
+  Copy,
+  Check,
 } from "lucide-react";
 import { pingTripBackend } from "./api";
+
+const SQUAD_MEMBERS = [
+  { id: 1, name: "Jay Soni", initials: "JS" },
+  { id: 2, name: "Aryan Shah", initials: "AS" },
+  { id: 3, name: "Pruthvi Darji", initials: "PD" },
+  { id: 4, name: "Ashish Darji", initials: "AD" },
+];
+
+const TRAIN_PNR = "8457135425";
 
 const JOURNEY_LEGS = [
   {
@@ -111,6 +123,7 @@ export default function TripPlannerApp() {
 
   const [activeLeg, setActiveLeg] = useState(0); // 0: Bus, 1: Transfer, 2: Train
   const [isPlaying, setIsPlaying] = useState(true);
+  const [copiedPnr, setCopiedPnr] = useState(false);
   const [notifPerm, setNotifPerm] = useState(() =>
     typeof Notification !== "undefined" ? Notification.permission : "default"
   );
@@ -252,6 +265,36 @@ export default function TripPlannerApp() {
                 <Compass className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
                 <span>Reach Goa 16 Jan · ~9:00 AM</span>
               </div>
+              <button
+                onClick={() => {
+                  navigator.clipboard?.writeText(TRAIN_PNR).catch(() => {});
+                  setCopiedPnr(true);
+                  setTimeout(() => setCopiedPnr(false), 1800);
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono font-semibold cursor-pointer transition-all hover:-translate-y-0.5 ${cardClass}`}
+              >
+                <Ticket className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                <span>PNR: {TRAIN_PNR}</span>
+                {copiedPnr ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3 opacity-60" />}
+              </button>
+            </div>
+
+            {/* 4-Person Squad Roster */}
+            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              {SQUAD_MEMBERS.map((member) => (
+                <div
+                  key={member.id}
+                  className={`flex items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 transition-all hover:-translate-y-0.5 ${cardClass}`}
+                >
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-amber-500 text-xs font-bold text-white">
+                    {member.initials}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="truncate text-xs font-bold">{member.name}</div>
+                    <div className={`text-[10px] ${mutedText}`}>Traveler #{member.id}</div>
+                  </div>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
@@ -425,9 +468,17 @@ export default function TripPlannerApp() {
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
-                    {currentLeg.badge}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
+                      {currentLeg.badge}
+                    </span>
+                    {currentLeg.id === "train" && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/15 px-3 py-1 font-mono text-xs font-semibold text-teal-700 dark:text-teal-300">
+                        <Ticket className="h-3 w-3" />
+                        PNR: {TRAIN_PNR}
+                      </span>
+                    )}
+                  </div>
                   <h3 className="mt-2.5 text-lg font-bold sm:text-xl">{currentLeg.title}</h3>
                   <p className={`mt-1.5 max-w-2xl text-sm leading-relaxed ${mutedText}`}>
                     {currentLeg.details}
