@@ -25,6 +25,7 @@ import {
   ExternalLink,
   Home,
   Navigation,
+  FileText,
 } from "lucide-react";
 import { TRIP_API_BASE, pingTripBackend } from "./api";
 
@@ -354,6 +355,15 @@ export default function TripPlannerApp() {
                 {pnrLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
                 <span>{pnrLoading ? "Checking PNR..." : "Check Live PNR"}</span>
               </button>
+              <a
+                href="/tickets/8457135425.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all hover:-translate-y-0.5 ${cardClass}`}
+              >
+                <FileText className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                <span>Onward Ticket PDF</span>
+              </a>
             </div>
 
             {pnrResult && (
@@ -644,8 +654,17 @@ export default function TripPlannerApp() {
                       <>
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/15 px-3 py-1 font-mono text-xs font-semibold text-teal-700 dark:text-teal-300">
                           <Ticket className="h-3 w-3" />
-                          PNR: {TRAIN_PNR}
+                          PNR: {TRAIN_PNR} · 3A · ₹5,775.40
                         </span>
+                        <a
+                          href="/tickets/8457135425.pdf"
+                          target="_blank"
+                          rel="noreferrer"
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${cardClass}`}
+                        >
+                          <FileText className="h-3 w-3" />
+                          <span>Ticket PDF</span>
+                        </a>
                         <button
                           onClick={checkLivePnr}
                           disabled={pnrLoading}
@@ -858,7 +877,7 @@ export default function TripPlannerApp() {
                 Madgaon (MAO) to Ahmedabad (ADI) · Train 16338
               </h2>
               <p className={`mt-1 text-xs sm:text-sm ${mutedText}`}>
-                ERS–OKHA Express (Sleeper) · Depart Madgaon 11:30 AM (21 Jan) → Arrive Ahmedabad 06:40 AM (22 Jan) · 19h 10m
+                ERS–OKHA Express (Sleeper · 1208 km · ₹2,337.70) · Depart Madgaon 11:30 AM (21 Jan) → Arrive Ahmedabad 06:40 AM (22 Jan) · 19h 10m
               </p>
             </div>
 
@@ -875,6 +894,15 @@ export default function TripPlannerApp() {
                 <span>PNR: {RETURN_PNR}</span>
                 {copiedReturnPnr ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3 opacity-60" />}
               </button>
+              <a
+                href="/tickets/4661866350.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all hover:-translate-y-0.5 ${cardClass}`}
+              >
+                <FileText className="h-3.5 w-3.5 text-amber-500" />
+                <span>Return Ticket PDF</span>
+              </a>
               <button
                 onClick={() => checkLivePnr(RETURN_PNR, true)}
                 disabled={returnPnrLoading}
