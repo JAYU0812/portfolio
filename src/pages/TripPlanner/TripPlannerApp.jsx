@@ -28,6 +28,7 @@ import {
   FileText,
   Phone,
   Receipt,
+  Bike,
 } from "lucide-react";
 import { TRIP_API_BASE, pingTripBackend } from "./api";
 
@@ -41,6 +42,7 @@ const SQUAD_MEMBERS = [
 const TRAIN_PNR = "8457135425";
 const RETURN_PNR = "4661866350";
 const STAY_MAPS_URL = "https://maps.app.goo.gl/thYZzPe2MKiaNbHFA";
+const JOY_RIDE_MAPS_URL = "https://maps.app.goo.gl/HGvCTCJNLV1vdkMt5";
 
 function getAutoStepForDate(dateOverride = null) {
   const iso = dateOverride || new Date().toISOString().slice(0, 10);
@@ -60,17 +62,25 @@ const DAY1_STEPS = [
   {
     id: "to-stay",
     time: "09:15 – 10:15 AM",
-    title: "Head to Beach Stay by Tiku",
-    subtitle: "44.2 km coastal drive via NH66 & Panjim (~45–60 min) to Candolim",
-    badge: "44.2 km · ~45 min",
+    title: "Taxi to Beach Stay by Tiku",
+    subtitle: "44.2 km coastal taxi ride via NH66 & Panjim (~45–60 min) to Candolim",
+    badge: "Taxi · 44.2 km",
     mapsUrl: STAY_MAPS_URL,
   },
   {
     id: "checkin",
-    time: "12:00 PM onwards",
-    title: "Check-in at Beach Stay by Tiku",
-    subtitle: "Booking #0468 · 1st Big Room (4 Members) · Check-out 18 Jan 10:30 AM",
+    time: "10:15 AM",
+    title: "Check-in & Luggage Drop at Beach Stay by Tiku",
+    subtitle: "Booking #0468 · 1st Big Room (4 Members) · Check-in 12 PM onwards · Drop bags & freshen up",
     badge: "Balance ₹3,600",
+  },
+  {
+    id: "scooty-rent",
+    time: "11:00 AM",
+    title: "Rent 2 Scooties at Joy Ride Goa",
+    subtitle: "1.3 km from stay (~4 min / 15 min walk) · Candolim Beach Rd, Murrod Vaddo · ₹500/scooty/day + ₹2,000 deposit",
+    badge: "Pay ₹7,000 (₹2k refund)",
+    mapsUrl: JOY_RIDE_MAPS_URL,
   },
 ];
 
@@ -841,6 +851,59 @@ export default function TripPlannerApp() {
                 </div>
               </div>
 
+              {/* Scooty Rental Card: Joy Ride Goa */}
+              <div className={`mt-4 rounded-2xl border p-4 text-xs ${isDark ? "border-teal-400/20 bg-[#081018]" : "border-teal-600/20 bg-teal-50/40"}`}>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2 font-bold">
+                      <Bike className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+                      <span>Joy Ride Goa · 2 Scooties (1.3 km from stay)</span>
+                    </div>
+                    <p className={`mt-1 ${mutedText}`}>
+                      Candolim Beach Road, opposite Candolim, Murrod Vaddo, Candolim, Goa 403515
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href="tel:+919130952652"
+                      className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-mono font-semibold ${cardClass}`}
+                    >
+                      <Phone className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                      <span>+91 91309 52652</span>
+                    </a>
+                    <a
+                      href={JOY_RIDE_MAPS_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-semibold ${cardClass}`}
+                    >
+                      <Navigation className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                      <span>Maps (1.3 km)</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 font-mono">
+                  <div className={`rounded-lg border px-3 py-2 ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-white"}`}>
+                    <div className={`text-[10px] ${mutedText}`}>Rate (2 Scooties)</div>
+                    <div className="font-bold">₹500 / day each</div>
+                  </div>
+                  <div className={`rounded-lg border px-3 py-2 ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-white"}`}>
+                    <div className={`text-[10px] ${mutedText}`}>Rental (5 Days)</div>
+                    <div className="font-bold">₹5,000</div>
+                  </div>
+                  <div className={`rounded-lg border px-3 py-2 ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-white"}`}>
+                    <div className={`text-[10px] ${mutedText}`}>Pay at Pickup</div>
+                    <div className="font-bold text-amber-600 dark:text-amber-300">₹7,000</div>
+                  </div>
+                  <div className={`rounded-lg border px-3 py-2 ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-white"}`}>
+                    <div className={`text-[10px] ${mutedText}`}>Refund on Return</div>
+                    <div className="font-bold text-emerald-600 dark:text-emerald-400">₹2,000</div>
+                  </div>
+                </div>
+              </div>
+
               {/* Animated Stay Transfer Track */}
               <div className={`mt-6 rounded-2xl border p-5 ${isDark ? "border-white/10 bg-[#070E16]" : "border-amber-900/10 bg-[#FFFDF8]"}`}>
                 <div className="flex items-center justify-between text-xs font-semibold">
@@ -858,7 +921,7 @@ export default function TripPlannerApp() {
                   <motion.div
                     className="h-full rounded-full bg-gradient-to-r from-teal-500 to-amber-500"
                     initial={{ width: "0%" }}
-                    animate={{ width: `${day1StepIdx === 0 ? 15 : day1StepIdx === 1 ? 65 : 100}%` }}
+                    animate={{ width: `${day1StepIdx === 0 ? 15 : day1StepIdx === 1 ? 45 : day1StepIdx === 2 ? 75 : 100}%` }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
                   />
                 </div>
