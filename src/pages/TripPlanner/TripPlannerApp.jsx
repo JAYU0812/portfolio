@@ -22,6 +22,9 @@ import {
   Check,
   Loader2,
   RefreshCw,
+  ExternalLink,
+  Home,
+  Navigation,
 } from "lucide-react";
 import { TRIP_API_BASE, pingTripBackend } from "./api";
 
@@ -34,6 +37,39 @@ const SQUAD_MEMBERS = [
 
 const TRAIN_PNR = "8457135425";
 const RETURN_PNR = "4661866350";
+const STAY_MAPS_URL = "https://maps.app.goo.gl/thYZzPe2MKiaNbHFA";
+
+function getAutoStepForDate(dateOverride = null) {
+  const iso = dateOverride || new Date().toISOString().slice(0, 10);
+  if (iso >= "2027-01-21") return "return";
+  if (iso >= "2027-01-16") return "day1";
+  return "day0";
+}
+
+const DAY1_STEPS = [
+  {
+    id: "arrive-mao",
+    time: "~09:00 AM",
+    title: "Arrive at Madgaon Station (MAO)",
+    subtitle: "Train 16335 GIMB–NCJ Express reaches South Goa",
+    badge: "Arrival",
+  },
+  {
+    id: "to-stay",
+    time: "09:15 – 10:15 AM",
+    title: "Head to Beach Stay by Tiku",
+    subtitle: "44.2 km coastal drive via NH66 & Panjim (~45–60 min) to Candolim",
+    badge: "44.2 km · ~45 min",
+    mapsUrl: STAY_MAPS_URL,
+  },
+  {
+    id: "checkin",
+    time: "10:15 AM",
+    title: "Check-in & Freshen Up",
+    subtitle: "Drop bags at Beach Stay by Tiku, Candolim before starting Day 1",
+    badge: "Base Stay",
+  },
+];
 
 const JOURNEY_LEGS = [
   {
@@ -124,7 +160,10 @@ export default function TripPlannerApp() {
   const [theme, setTheme] = useState("light");
   const isDark = theme === "dark";
 
+  const [previewDate, setPreviewDate] = useState(null); // null = live today, or "2027-01-16"
+  const [activeStep, setActiveStep] = useState(() => getAutoStepForDate(null));
   const [activeLeg, setActiveLeg] = useState(0); // 0: Bus, 1: Transfer, 2: Train
+  const [day1StepIdx, setDay1StepIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [copiedPnr, setCopiedPnr] = useState(false);
   const [copiedReturnPnr, setCopiedReturnPnr] = useState(false);
@@ -386,14 +425,59 @@ export default function TripPlannerApp() {
         <FloatingWaves isDark={isDark} />
       </section>
 
-      {/* MAIN JOURNEY ANIMATION SECTION */}
+      {/* MAIN ANIMATED STEPPER */}
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className={`rounded-3xl border p-5 sm:p-8 backdrop-blur-md ${cardClass}`}
-        >
+        {/* Date-Smart Stepper Bar */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div className={`inline-flex flex-wrap rounded-2xl border p-1.5 ${isDark ? "border-white/10 bg-[#0C1620]" : "border-amber-900/10 bg-white shadow-xs"}`}>
+            {[
+              { id: "day0", label: "Day 0 · 15 Jan", sub: "Bus & Train" },
+              { id: "day1", label: "Day 1 · 16 Jan", sub: "Beach Stay" },
+              { id: "return", label: "Return · 21 Jan", sub: "Train 16338" },
+            ].map((tab) => {
+              const active = activeStep === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveStep(tab.id)}
+                  className={`relative rounded-xl px-4 py-2 text-left transition-all cursor-pointer ${
+                    active
+                      ? "bg-gradient-to-r from-teal-600 to-cyan-600 text-white shadow-sm"
+                      : isDark
+                      ? "text-slate-300 hover:bg-white/5"
+                      : "text-slate-700 hover:bg-amber-50"
+                  }`}
+                >
+                  <div className="text-xs font-bold">{tab.label}</div>
+                  <div className={`text-[10px] ${active ? "text-teal-100" : mutedText}`}>{tab.sub}</div>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            onClick={() => {
+              const nextPreview = previewDate === "2027-01-16" ? null : "2027-01-16";
+              setPreviewDate(nextPreview);
+              setActiveStep(getAutoStepForDate(nextPreview));
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium cursor-pointer transition-all hover:-translate-y-0.5 ${cardClass}`}
+          >
+            <Calendar className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+            <span>{previewDate === "2027-01-16" ? "Viewing: 16 Jan (Auto)" : "Preview 16 Jan Auto-View"}</span>
+          </button>
+        </div>
+
+        <AnimatePresence mode="wait">
+          {activeStep === "day0" && (
+            <motion.div
+              key="step-day0"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+              className={`rounded-3xl border p-5 sm:p-8 backdrop-blur-md ${cardClass}`}
+            >
           {/* Section Header + Replay Button */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -656,14 +740,115 @@ export default function TripPlannerApp() {
             </motion.div>
           </AnimatePresence>
         </motion.div>
+          )}
 
-        {/* RETURN JOURNEY CARD (21 JAN · TRAIN 16338 · PNR 4661866350) */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.16 }}
-          className={`mt-6 rounded-3xl border p-5 sm:p-7 backdrop-blur-md ${cardClass}`}
-        >
+          {activeStep === "day1" && (
+            <motion.div
+              key="step-day1"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+              className={`rounded-3xl border p-5 sm:p-8 backdrop-blur-md ${cardClass}`}
+            >
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+                    Day 1 · 16 January 2027
+                  </span>
+                  <h2 className="mt-1 text-xl font-bold sm:text-2xl">
+                    Madgaon Station to Beach Stay by Tiku
+                  </h2>
+                  <p className={`mt-1 text-sm ${mutedText}`}>
+                    Candolim, North Goa · Road distance <strong className="font-mono text-teal-600 dark:text-teal-400">44.2 km</strong> (~45–60 min drive)
+                  </p>
+                </div>
+
+                <a
+                  href={STAY_MAPS_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                >
+                  <Navigation className="h-3.5 w-3.5" />
+                  <span>Open Stay in Maps</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+
+              {/* Animated Stay Transfer Track */}
+              <div className={`mt-6 rounded-2xl border p-5 ${isDark ? "border-white/10 bg-[#070E16]" : "border-amber-900/10 bg-[#FFFDF8]"}`}>
+                <div className="flex items-center justify-between text-xs font-semibold">
+                  <span className="flex items-center gap-1.5">
+                    <Train className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+                    Madgaon (MAO)
+                  </span>
+                  <span className="font-mono text-teal-600 dark:text-teal-400">44.2 km · ~45 min</span>
+                  <span className="flex items-center gap-1.5">
+                    <Home className="h-4 w-4 text-amber-500" />
+                    Beach Stay by Tiku
+                  </span>
+                </div>
+                <div className={`relative mt-3 h-2 w-full overflow-hidden rounded-full ${isDark ? "bg-white/10" : "bg-slate-200"}`}>
+                  <motion.div
+                    className="h-full rounded-full bg-gradient-to-r from-teal-500 to-amber-500"
+                    initial={{ width: "0%" }}
+                    animate={{ width: `${day1StepIdx === 0 ? 15 : day1StepIdx === 1 ? 65 : 100}%` }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                  />
+                </div>
+              </div>
+
+              {/* Interactive Day 1 Stepper Cards */}
+              <div className="mt-6 space-y-3">
+                {DAY1_STEPS.map((st, idx) => {
+                  const active = idx === day1StepIdx;
+                  return (
+                    <motion.div
+                      key={st.id}
+                      onClick={() => setDay1StepIdx(idx)}
+                      whileHover={{ y: -2 }}
+                      className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 cursor-pointer transition-all ${
+                        active
+                          ? isDark
+                            ? "border-teal-400/60 bg-teal-400/10 shadow-md"
+                            : "border-teal-600/40 bg-teal-50/70 shadow-md"
+                          : isDark
+                          ? "border-white/10 bg-white/5"
+                          : "border-black/10 bg-white"
+                      }`}
+                    >
+                      <div className="flex items-start gap-3">
+                        <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${active ? "bg-teal-600 text-white" : isDark ? "bg-white/10 text-slate-300" : "bg-amber-100 text-amber-900"}`}>
+                          {idx + 1}
+                        </div>
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-xs font-semibold text-teal-600 dark:text-teal-400">{st.time}</span>
+                            <span className="text-sm font-bold">{st.title}</span>
+                          </div>
+                          <p className={`mt-1 text-xs ${mutedText}`}>{st.subtitle}</p>
+                        </div>
+                      </div>
+                      <span className="rounded-full bg-amber-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                        {st.badge}
+                      </span>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+
+          {activeStep === "return" && (
+            <motion.div
+              key="step-return"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+              className={`rounded-3xl border p-5 sm:p-7 backdrop-blur-md ${cardClass}`}
+            >
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
@@ -746,7 +931,9 @@ export default function TripPlannerApp() {
               )}
             </div>
           )}
-        </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* NEXT STEP PLACEHOLDER FOR DAY 1 ONWARD */}
         <motion.div
