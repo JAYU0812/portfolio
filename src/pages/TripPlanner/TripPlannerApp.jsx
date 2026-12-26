@@ -553,20 +553,31 @@ export default function TripPlannerApp() {
                       <div className={`mt-1 ${mutedText}`}>{pnrResult.message || pnrResult.error}</div>
                     </div>
                   ) : (
-                    <div className="space-y-2">
+                    <div className="space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono font-bold">
-                          PNR {pnrResult.pnr} · {pnrResult.trainNumber} {pnrResult.trainName}
+                          PNR {pnrResult.pnr} · {pnrResult.trainNumber} {pnrResult.trainName} ({pnrResult.travelClass || "3A"})
                         </span>
                         <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-semibold text-emerald-700 dark:text-emerald-300">
                           {pnrResult.chartPrepared ? "Chart Prepared" : "Live Status"}
                         </span>
                       </div>
+                      <div className={`flex flex-wrap gap-3 font-mono ${mutedText}`}>
+                        {pnrResult.departureTime && <span>Dep: {pnrResult.departureTime}</span>}
+                        {pnrResult.arrivalTime && <span>Arr: {pnrResult.arrivalTime}</span>}
+                        {pnrResult.platform && <span>Platform: {pnrResult.platform}</span>}
+                        {pnrResult.ticketFare && <span>Fare: ₹{pnrResult.ticketFare}</span>}
+                      </div>
                       {Array.isArray(pnrResult.passengers) && pnrResult.passengers.length > 0 && (
                         <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                           {pnrResult.passengers.map((p, i) => (
-                            <div key={i} className={`rounded-lg border px-3 py-1.5 font-mono ${isDark ? "border-white/10 bg-black/30" : "border-black/10 bg-white"}`}>
-                              Passenger {p.Number || i + 1}: {p.CurrentStatus || p.currentStatus || p.BookingStatus || "Checked"}
+                            <div key={i} className={`flex items-center justify-between rounded-lg border px-3 py-1.5 font-mono ${isDark ? "border-white/10 bg-black/30" : "border-black/10 bg-white"}`}>
+                              <span>
+                                P{p.Number || i + 1}: {p.CurrentStatus || p.currentStatus || p.BookingStatus || "Checked"}
+                              </span>
+                              {p.Prediction && (
+                                <span className="text-[10px] text-amber-600 dark:text-amber-300">{p.Prediction}</span>
+                              )}
                             </div>
                           ))}
                         </div>
