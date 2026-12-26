@@ -771,7 +771,7 @@ export default function TripPlannerApp() {
                       <>
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/15 px-3 py-1 font-mono text-xs font-semibold text-teal-700 dark:text-teal-300">
                           <Ticket className="h-3 w-3" />
-                          PNR: {TRAIN_PNR} · 3A · ₹5,775.40
+                          PNR: {TRAIN_PNR} · 3A · ₹5,843.54
                         </span>
                         <a
                           href="/tickets/8457135425.pdf"
@@ -1199,7 +1199,7 @@ export default function TripPlannerApp() {
                 Madgaon (MAO) to Ahmedabad (ADI) · Train 16338
               </h2>
               <p className={`mt-1 text-xs sm:text-sm ${mutedText}`}>
-                ERS–OKHA Express (Sleeper · 1208 km · ₹2,337.70) · Depart Madgaon 11:30 AM (21 Jan) → Arrive Ahmedabad 06:40 AM (22 Jan) · 19h 10m
+                ERS–OKHA Express (Sleeper · 1208 km · ₹2,365.28) · Depart Madgaon 11:30 AM (21 Jan) → Arrive Ahmedabad 06:40 AM (22 Jan) · 19h 10m
               </p>
             </div>
 
