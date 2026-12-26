@@ -294,7 +294,65 @@ export default function TripPlannerApp() {
                 <span>PNR: {TRAIN_PNR}</span>
                 {copiedPnr ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3 opacity-60" />}
               </button>
+              <button
+                onClick={() => {
+                  setIsPlaying(false);
+                  setActiveLeg(2);
+                  checkLivePnr();
+                }}
+                disabled={pnrLoading}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
+              >
+                {pnrLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
+                <span>{pnrLoading ? "Checking PNR..." : "Check Live PNR"}</span>
+              </button>
             </div>
+
+            {pnrResult && (
+              <div
+                className={`mt-4 rounded-2xl border p-4 text-xs ${
+                  isDark ? "border-teal-400/30 bg-[#0C1620]" : "border-teal-600/25 bg-white shadow-md"
+                }`}
+              >
+                {pnrResult.error || pnrResult.configured === false ? (
+                  <div>
+                    <div className="font-semibold">PNR {TRAIN_PNR}</div>
+                    <div className={`mt-1 ${mutedText}`}>{pnrResult.message || pnrResult.error}</div>
+                  </div>
+                ) : (
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono font-bold">
+                        PNR {pnrResult.pnr} · {pnrResult.trainNumber} {pnrResult.trainName} ({pnrResult.travelClass || "3A"})
+                      </span>
+                      <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-semibold text-emerald-700 dark:text-emerald-300">
+                        {pnrResult.chartPrepared ? "Chart Prepared" : "Live Status"}
+                      </span>
+                    </div>
+                    <div className={`flex flex-wrap gap-3 font-mono ${mutedText}`}>
+                      {pnrResult.departureTime && <span>Dep: {pnrResult.departureTime}</span>}
+                      {pnrResult.arrivalTime && <span>Arr: {pnrResult.arrivalTime}</span>}
+                      {pnrResult.platform && <span>Platform: {pnrResult.platform}</span>}
+                      {pnrResult.ticketFare && <span>Fare: ₹{pnrResult.ticketFare}</span>}
+                    </div>
+                    {Array.isArray(pnrResult.passengers) && pnrResult.passengers.length > 0 && (
+                      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                        {pnrResult.passengers.map((p, i) => (
+                          <div key={i} className={`flex items-center justify-between rounded-lg border px-3 py-1.5 font-mono ${isDark ? "border-white/10 bg-black/30" : "border-black/10 bg-teal-50/50"}`}>
+                            <span>
+                              P{p.Number || i + 1}: {p.CurrentStatus || p.currentStatus || p.BookingStatus || "Checked"}
+                            </span>
+                            {p.Prediction && (
+                              <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-300">{p.Prediction}</span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* 4-Person Squad Roster */}
             <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
