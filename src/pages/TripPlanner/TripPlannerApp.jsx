@@ -26,6 +26,8 @@ import {
   Home,
   Navigation,
   FileText,
+  Phone,
+  Receipt,
 } from "lucide-react";
 import { TRIP_API_BASE, pingTripBackend } from "./api";
 
@@ -65,10 +67,10 @@ const DAY1_STEPS = [
   },
   {
     id: "checkin",
-    time: "10:15 AM",
-    title: "Check-in & Freshen Up",
-    subtitle: "Drop bags at Beach Stay by Tiku, Candolim before starting Day 1",
-    badge: "Base Stay",
+    time: "12:00 PM onwards",
+    title: "Check-in at Beach Stay by Tiku",
+    subtitle: "Booking #0468 · 1st Big Room (4 Members) · Check-out 18 Jan 10:30 AM",
+    badge: "Balance ₹3,600",
   },
 ];
 
@@ -783,16 +785,60 @@ export default function TripPlannerApp() {
                   </p>
                 </div>
 
-                <a
-                  href={STAY_MAPS_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
-                >
-                  <Navigation className="h-3.5 w-3.5" />
-                  <span>Open Stay in Maps</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href="tel:+917021051760"
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 font-mono text-xs font-semibold transition-all hover:-translate-y-0.5 ${cardClass}`}
+                  >
+                    <Phone className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                    <span>+91 70210 51760</span>
+                  </a>
+                  <a
+                    href="/tickets/beach-stay-tiku-receipt.jpg"
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-all hover:-translate-y-0.5 ${cardClass}`}
+                  >
+                    <Receipt className="h-3.5 w-3.5 text-amber-500" />
+                    <span>Booking Receipt #0468</span>
+                  </a>
+                  <a
+                    href={STAY_MAPS_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                  >
+                    <Navigation className="h-3.5 w-3.5" />
+                    <span>Open Stay in Maps</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Stay Booking Confirmation Card */}
+              <div className={`mt-5 rounded-2xl border p-4 text-xs ${isDark ? "border-white/10 bg-[#081018]" : "border-amber-900/10 bg-amber-50/50"}`}>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-bold">Booking No: 0468 · Whispering Palms Road, Vaddy, Candolim</span>
+                  <span className="font-mono text-teal-600 dark:text-teal-400">16 Jan (12 PM) → 18 Jan (10:30 AM)</span>
+                </div>
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 font-mono">
+                  <div className={`rounded-lg border px-3 py-2 ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-white"}`}>
+                    <div className={`text-[10px] ${mutedText}`}>Per Day</div>
+                    <div className="font-bold">₹2,800</div>
+                  </div>
+                  <div className={`rounded-lg border px-3 py-2 ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-white"}`}>
+                    <div className={`text-[10px] ${mutedText}`}>Total (2 Nights)</div>
+                    <div className="font-bold">₹5,600</div>
+                  </div>
+                  <div className={`rounded-lg border px-3 py-2 ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-white"}`}>
+                    <div className={`text-[10px] ${mutedText}`}>Advance Paid</div>
+                    <div className="font-bold text-emerald-600 dark:text-emerald-400">₹2,000</div>
+                  </div>
+                  <div className={`rounded-lg border px-3 py-2 ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-white"}`}>
+                    <div className={`text-[10px] ${mutedText}`}>Balance Due</div>
+                    <div className="font-bold text-amber-600 dark:text-amber-300">₹3,600</div>
+                  </div>
+                </div>
               </div>
 
               {/* Animated Stay Transfer Track */}
