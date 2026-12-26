@@ -33,6 +33,7 @@ const SQUAD_MEMBERS = [
 ];
 
 const TRAIN_PNR = "8457135425";
+const RETURN_PNR = "4661866350";
 
 const JOURNEY_LEGS = [
   {
@@ -126,8 +127,11 @@ export default function TripPlannerApp() {
   const [activeLeg, setActiveLeg] = useState(0); // 0: Bus, 1: Transfer, 2: Train
   const [isPlaying, setIsPlaying] = useState(true);
   const [copiedPnr, setCopiedPnr] = useState(false);
+  const [copiedReturnPnr, setCopiedReturnPnr] = useState(false);
   const [pnrResult, setPnrResult] = useState(null);
   const [pnrLoading, setPnrLoading] = useState(false);
+  const [returnPnrResult, setReturnPnrResult] = useState(null);
+  const [returnPnrLoading, setReturnPnrLoading] = useState(false);
   const [notifPerm, setNotifPerm] = useState(() =>
     typeof Notification !== "undefined" ? Notification.permission : "default"
   );
@@ -169,16 +173,21 @@ export default function TripPlannerApp() {
     setIsPlaying(true);
   };
 
-  const checkLivePnr = async () => {
-    setPnrLoading(true);
+  const checkLivePnr = async (pnr = TRAIN_PNR, isReturn = false) => {
+    if (isReturn) setReturnPnrLoading(true);
+    else setPnrLoading(true);
     try {
-      const r = await fetch(`${TRIP_API_BASE}/api/pnr/${TRAIN_PNR}`);
+      const r = await fetch(`${TRIP_API_BASE}/api/pnr/${pnr}`);
       const data = await r.json();
-      setPnrResult(data);
+      if (isReturn) setReturnPnrResult(data);
+      else setPnrResult(data);
     } catch {
-      setPnrResult({ error: "Could not reach backend to check PNR." });
+      const errObj = { error: "Could not reach backend to check PNR." };
+      if (isReturn) setReturnPnrResult(errObj);
+      else setPnrResult(errObj);
     } finally {
-      setPnrLoading(false);
+      if (isReturn) setReturnPnrLoading(false);
+      else setPnrLoading(false);
     }
   };
 
@@ -646,6 +655,97 @@ export default function TripPlannerApp() {
               )}
             </motion.div>
           </AnimatePresence>
+        </motion.div>
+
+        {/* RETURN JOURNEY CARD (21 JAN · TRAIN 16338 · PNR 4661866350) */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.16 }}
+          className={`mt-6 rounded-3xl border p-5 sm:p-7 backdrop-blur-md ${cardClass}`}
+        >
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                Return · 21–22 January 2027
+              </span>
+              <h2 className="mt-1 text-lg font-bold sm:text-xl">
+                Madgaon (MAO) to Ahmedabad (ADI) · Train 16338
+              </h2>
+              <p className={`mt-1 text-xs sm:text-sm ${mutedText}`}>
+                ERS–OKHA Express (Sleeper) · Depart Madgaon 11:30 AM (21 Jan) → Arrive Ahmedabad 06:40 AM (22 Jan) · 19h 10m
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => {
+                  navigator.clipboard?.writeText(RETURN_PNR).catch(() => {});
+                  setCopiedReturnPnr(true);
+                  setTimeout(() => setCopiedReturnPnr(false), 1800);
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold cursor-pointer transition-all hover:-translate-y-0.5 ${cardClass}`}
+              >
+                <Ticket className="h-3.5 w-3.5 text-amber-500" />
+                <span>PNR: {RETURN_PNR}</span>
+                {copiedReturnPnr ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3 opacity-60" />}
+              </button>
+              <button
+                onClick={() => checkLivePnr(RETURN_PNR, true)}
+                disabled={returnPnrLoading}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
+              >
+                {returnPnrLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
+                <span>{returnPnrLoading ? "Checking..." : "Check Return PNR"}</span>
+              </button>
+            </div>
+          </div>
+
+          {returnPnrResult && (
+            <div
+              className={`mt-4 rounded-2xl border p-4 text-xs ${
+                isDark ? "border-amber-400/30 bg-[#081018]" : "border-amber-600/25 bg-amber-50/40"
+              }`}
+            >
+              {returnPnrResult.error || returnPnrResult.configured === false ? (
+                <div>
+                  <div className="font-semibold">PNR {RETURN_PNR}</div>
+                  <div className={`mt-1 ${mutedText}`}>{returnPnrResult.message || returnPnrResult.error}</div>
+                </div>
+              ) : (
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono font-bold">
+                      PNR {returnPnrResult.pnr} · {returnPnrResult.trainNumber} {returnPnrResult.trainName} ({returnPnrResult.travelClass || "SL"})
+                    </span>
+                    <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-semibold text-emerald-700 dark:text-emerald-300">
+                      {returnPnrResult.chartPrepared ? "Chart Prepared" : "Live Status"}
+                    </span>
+                  </div>
+                  <div className={`flex flex-wrap gap-3 font-mono ${mutedText}`}>
+                    {returnPnrResult.departureTime && <span>Dep: {returnPnrResult.departureTime}</span>}
+                    {returnPnrResult.arrivalTime && <span>Arr: {returnPnrResult.arrivalTime}</span>}
+                    {returnPnrResult.platform && <span>Platform: {returnPnrResult.platform}</span>}
+                    {returnPnrResult.ticketFare && <span>Fare: ₹{returnPnrResult.ticketFare}</span>}
+                  </div>
+                  {Array.isArray(returnPnrResult.passengers) && returnPnrResult.passengers.length > 0 && (
+                    <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                      {returnPnrResult.passengers.map((p, i) => (
+                        <div key={i} className={`flex items-center justify-between rounded-lg border px-3 py-1.5 font-mono ${isDark ? "border-white/10 bg-black/30" : "border-black/10 bg-white"}`}>
+                          <span>
+                            P{p.Number || i + 1}: {p.CurrentStatus || p.currentStatus || p.BookingStatus || "Checked"}
+                          </span>
+                          {p.Prediction && (
+                            <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-300">{p.Prediction}</span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
         </motion.div>
 
         {/* NEXT STEP PLACEHOLDER FOR DAY 1 ONWARD */}
