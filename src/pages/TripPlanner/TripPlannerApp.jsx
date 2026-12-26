@@ -42,15 +42,81 @@ const SQUAD_MEMBERS = [
 const TRAIN_PNR = "8457135425";
 const RETURN_PNR = "4661866350";
 const STAY_MAPS_URL = "https://maps.app.goo.gl/thYZzPe2MKiaNbHFA";
+const STAY2_MAPS_URL = "https://share.google/RPinjKyyt8v97o7uL";
 const JOY_RIDE_MAPS_URL = "https://maps.app.goo.gl/HGvCTCJNLV1vdkMt5";
 
 function getAutoStepForDate(dateOverride = null) {
   const iso = dateOverride || new Date().toISOString().slice(0, 10);
   if (iso >= "2027-01-21") return "return";
-  if (iso >= "2027-01-16") return "day1";
+  if (iso === "2027-01-20") return "day5";
+  if (iso === "2027-01-19") return "day4";
+  if (iso === "2027-01-18") return "day3";
+  if (iso === "2027-01-17") return "day2";
+  if (iso === "2027-01-16") return "day1";
   return "day0";
 }
 
+const OTHER_DAYS = {
+  day2: {
+    label: "Day 2 · 17 January 2027",
+    title: "South Goa Full-Day Scooter Road Trip",
+    subtitle: "Longest scooter ride (~175–185 km round trip) · No clubbing tonight, keep evening relaxed",
+    budget: "₹5,900 – ₹8,200 (for 4)",
+    steps: [
+      { time: "05:30 AM", title: "Leave Candolim on 2 Scooties", subtitle: "Early start from Beach Stay by Tiku to beat morning traffic", badge: "175–185 km" },
+      { time: "08:00 AM", title: "Cabo de Rama Fort", subtitle: "Historic cliffside Portuguese fort with Arabian Sea views", badge: "Fort" },
+      { time: "09:30 AM", title: "Agonda Beach", subtitle: "Peaceful South Goa shoreline walk and photos", badge: "Beach" },
+      { time: "12:00 PM", title: "Vegetarian Lunch", subtitle: "Lunch near Agonda", badge: "Veg Lunch" },
+      { time: "01:30 PM", title: "Palolem Beach & Butterfly Beach Boat", subtitle: "Crescent bay; take a boat trip to Butterfly Beach if weather & tide are safe", badge: "Check before visiting" },
+      { time: "04:00 – 05:00 PM", title: "Return Ride to Candolim", subtitle: "Head back to Beach Stay by Tiku for dinner and rest", badge: "Relaxed Night" },
+    ],
+  },
+  day3: {
+    label: "Day 3 · 18 January 2027",
+    title: "Stay Switch + Forts, Panjim & Big Daddy Casino",
+    subtitle: "Check out Beach Stay by Tiku (10:30 AM) → Check in Beach Front Goa, Candolim (2:00 PM)",
+    budget: "₹5,000–7,000 sightseeing & cruise + ~₹10,000 Casino + transport",
+    showStay2Card: true,
+    steps: [
+      { time: "08:00 AM", title: "Breakfast & Leave Candolim", subtitle: "Pack up for check-out from Beach Stay by Tiku (10:30 AM)", badge: "Check-out" },
+      { time: "09:00 AM", title: "Reis Magos Fort", subtitle: "Restored fort overlooking the Mandovi River", badge: "Fort" },
+      { time: "10:30 AM", title: "Divar Island Ferry", subtitle: "Take the ferry to Divar Island, explore the village, and ferry back", badge: "On the spot" },
+      { time: "12:30 – 02:30 PM", title: "Basilica of Bom Jesus, Se Cathedral & Veg Lunch", subtitle: "Old Goa UNESCO heritage churches followed by vegetarian lunch", badge: "Heritage" },
+      { time: "02:00 PM onwards", title: "Check-in at Beach Front Goa (1 BHK)", subtitle: "Candolim 1 BHK · Balance ₹5,000 due · Carry physical Gov ID printout for all 4 guests", badge: "New Stay" },
+      { time: "03:30 PM", title: "Explore Fontainhas", subtitle: "Colourful Portuguese-style Latin Quarter in Panjim", badge: "Panjim" },
+      { time: "05:30 – 06:30 PM", title: "Mandovi River Sunset Cruise", subtitle: "Subject to sailing schedule", badge: "Check before visiting" },
+      { time: "08:00 PM onwards", title: "Big Daddy Candolim Casino", subtitle: "Signature Package ~₹2,500/person (₹10,000 for 4) · 21+ Gov Photo ID & smart casual dress", badge: "Book online in advance" },
+    ],
+  },
+  day4: {
+    label: "Day 4 · 19 January 2027",
+    title: "Dudhsagar Waterfall & Mikey's Place Pub",
+    subtitle: "Collem jeep safari (~70–75 km each way) + relaxed Candolim pub evening",
+    budget: "₹6,400–8,100 waterfall, food & transport + ₹2,000–3,000 pub",
+    steps: [
+      { time: "05:30 AM", title: "Leave Candolim (Beach Front Goa)", subtitle: "Early ride inland to Collem (~70–75 km)", badge: "~75 km" },
+      { time: "08:00 – 09:00 AM", title: "Reach Collem & Authorised Shared Jeep Safari", subtitle: "Forest-authorised 4x4 jeep safari into Bhagwan Mahaveer Sanctuary", badge: "Book online in advance" },
+      { time: "11:00 AM", title: "Dudhsagar Waterfalls", subtitle: "Enjoy the waterfall and take photos", badge: "Waterfall" },
+      { time: "01:00 PM", title: "Return by Jeep & Lunch", subtitle: "Lunch near Collem before riding back", badge: "Veg Lunch" },
+      { time: "03:00 – 05:00 PM", title: "Return to Candolim", subtitle: "Rest at Beach Front Goa (Society pools open 8 AM – 6 PM)", badge: "Rest" },
+      { time: "08:00 PM onwards", title: "Mikey's Place Bar & Restaurant", subtitle: "Relaxed pub evening with drinks, food & music in Candolim", badge: "Pub Night" },
+    ],
+  },
+  day5: {
+    label: "Day 5 · 20 January 2027",
+    title: "Forts, Anjuna Flea Market & SinQ Finale",
+    subtitle: "North Goa forts & beaches + return scooties at 6:30 PM + SinQ Nightclub",
+    budget: "₹3,500–5,000 sightseeing & food + ₹5,000–8,000 club & taxi",
+    steps: [
+      { time: "07:30 – 08:30 AM", title: "Fort Aguada & Sinquerim Beach", subtitle: "Morning fort and beach walk", badge: "Fort & Beach" },
+      { time: "10:00 AM", title: "Anjuna Flea Market", subtitle: "Wednesday iconic flea market for shopping & souvenirs", badge: "Check before visiting" },
+      { time: "12:00 – 01:00 PM", title: "Anjuna Beach & Vegetarian Lunch", subtitle: "Beach time and veg lunch nearby", badge: "Veg Lunch" },
+      { time: "02:00 – 04:30 PM", title: "Vagator Beach, Chapora Fort & Assagao/Siolim", subtitle: "Red cliffs, Dil Chahta Hai fort, and scenic village ride", badge: "North Goa" },
+      { time: "06:30 PM", title: "Return 2 Scooties to Joy Ride Goa", subtitle: "Hand back both scooties & collect ₹2,000 deposit refund", badge: "₹2,000 Refund" },
+      { time: "09:00 PM onwards", title: "Final Party Night at SinQ Nightclub", subtitle: "Poolside DJs in Candolim · Return by taxi & pack for 21 Jan 10 AM checkout", badge: "Main Party Night 2" },
+    ],
+  },
+};
 const DAY1_STEPS = [
   {
     id: "arrive-mao",
@@ -489,7 +555,11 @@ export default function TripPlannerApp() {
           <div className={`inline-flex flex-wrap rounded-2xl border p-1.5 ${isDark ? "border-white/10 bg-[#0C1620]" : "border-amber-900/10 bg-white shadow-xs"}`}>
             {[
               { id: "day0", label: "Day 0 · 15 Jan", sub: "Bus & Train" },
-              { id: "day1", label: "Day 1 · 16 Jan", sub: "Beach Stay" },
+              { id: "day1", label: "Day 1 · 16 Jan", sub: "Tiku Stay & Baga" },
+              { id: "day2", label: "Day 2 · 17 Jan", sub: "South Goa" },
+              { id: "day3", label: "Day 3 · 18 Jan", sub: "Beach Front & Casino" },
+              { id: "day4", label: "Day 4 · 19 Jan", sub: "Dudhsagar" },
+              { id: "day5", label: "Day 5 · 20 Jan", sub: "Forts & SinQ" },
               { id: "return", label: "Return · 21 Jan", sub: "Train 16338" },
             ].map((tab) => {
               const active = activeStep === tab.id;
@@ -1004,6 +1074,109 @@ export default function TripPlannerApp() {
               <div className={`mt-5 rounded-xl border p-3.5 text-xs ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-amber-50/40"}`}>
                 <span className="font-semibold">Day 1 Estimated Budget (4 Adults):</span>{" "}
                 <span className={mutedText}>₹5,800–8,600 sightseeing &amp; food + ₹4,000–7,000 nightlife &amp; taxi</span>
+              </div>
+            </motion.div>
+          )}
+
+          {["day2", "day3", "day4", "day5"].includes(activeStep) && OTHER_DAYS[activeStep] && (
+            <motion.div
+              key={activeStep}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+              className={`rounded-3xl border p-5 sm:p-8 backdrop-blur-md ${cardClass}`}
+            >
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+                    {OTHER_DAYS[activeStep].label}
+                  </span>
+                  <h2 className="mt-1 text-xl font-bold sm:text-2xl">{OTHER_DAYS[activeStep].title}</h2>
+                  <p className={`mt-1 text-sm ${mutedText}`}>{OTHER_DAYS[activeStep].subtitle}</p>
+                </div>
+                <span className="rounded-xl bg-amber-500/15 px-3.5 py-2 font-mono text-xs font-semibold text-amber-700 dark:text-amber-300">
+                  {OTHER_DAYS[activeStep].budget}
+                </span>
+              </div>
+
+              {/* Beach Front Goa (18–21 Jan) Stay Card */}
+              {OTHER_DAYS[activeStep].showStay2Card && (
+                <div className={`mt-5 rounded-2xl border p-4 text-xs ${isDark ? "border-teal-400/25 bg-[#081018]" : "border-teal-600/25 bg-teal-50/50"}`}>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <div className="flex items-center gap-2 font-bold text-sm">
+                        <Home className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+                        <span>Beach Front Goa · 1 BHK Apartment, Candolim</span>
+                      </div>
+                      <p className={`mt-1 ${mutedText}`}>
+                        Host: Sukhjeet Kaur · Check-in 18 Jan (2:00 PM) → Check-out 21 Jan (10:00 AM) · 4 Adults
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <a href="tel:+918200967532" className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 font-mono font-semibold ${cardClass}`}>
+                        <Phone className="h-3 w-3 text-teal-600 dark:text-teal-400" /> +91 82009 67532
+                      </a>
+                      <a href="tel:+919370960326" className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 font-mono font-semibold ${cardClass}`}>
+                        <Phone className="h-3 w-3 text-teal-600 dark:text-teal-400" /> +91 93709 60326
+                      </a>
+                      <a href={STAY2_MAPS_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-teal-600 px-3 py-1.5 font-semibold text-white">
+                        <Navigation className="h-3 w-3" /> Maps <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 font-mono">
+                    <div className={`rounded-lg border px-3 py-2 ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-white"}`}>
+                      <div className={`text-[10px] ${mutedText}`}>Tariff / Night</div>
+                      <div className="font-bold">₹3,333</div>
+                    </div>
+                    <div className={`rounded-lg border px-3 py-2 ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-white"}`}>
+                      <div className={`text-[10px] ${mutedText}`}>Total Tariff</div>
+                      <div className="font-bold">₹10,000</div>
+                    </div>
+                    <div className={`rounded-lg border px-3 py-2 ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-white"}`}>
+                      <div className={`text-[10px] ${mutedText}`}>Advance Paid</div>
+                      <div className="font-bold text-emerald-600 dark:text-emerald-400">₹5,000</div>
+                    </div>
+                    <div className={`rounded-lg border px-3 py-2 ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-white"}`}>
+                      <div className={`text-[10px] ${mutedText}`}>Balance at Check-in</div>
+                      <div className="font-bold text-amber-600 dark:text-amber-300">₹5,000</div>
+                    </div>
+                  </div>
+
+                  <div className={`mt-3 text-[11px] leading-relaxed ${mutedText}`}>
+                    <strong>Key Rules:</strong> Physical copy/printout of Gov ID mandatory for all 4 guests · Pool 8 AM–6 PM · No loud music after 10 PM · Delivery pickup at main gate 10 PM–8 AM · Kitchen available (no breakfast).
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-6 space-y-3">
+                {OTHER_DAYS[activeStep].steps.map((st, idx) => (
+                  <motion.div
+                    key={st.title}
+                    whileHover={{ y: -2 }}
+                    className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 transition-all ${
+                      isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-white shadow-xs"
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${isDark ? "bg-white/10 text-slate-200" : "bg-teal-50 text-teal-800"}`}>
+                        {idx + 1}
+                      </div>
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-xs font-semibold text-teal-600 dark:text-teal-400">{st.time}</span>
+                          <span className="text-sm font-bold">{st.title}</span>
+                        </div>
+                        <p className={`mt-1 text-xs ${mutedText}`}>{st.subtitle}</p>
+                      </div>
+                    </div>
+                    <span className="rounded-full bg-amber-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                      {st.badge}
+                    </span>
+                  </motion.div>
+                ))}
               </div>
             </motion.div>
           )}
